@@ -1,9 +1,21 @@
-.PHONY: test smoke p1 points cmems gfw emodnet coast manifest p2 features catch taxa litter targets env effort blocks p3 folds nndm cv evaluate p4 explain explain-report p5 size sensitivity ori ori-report rq6 rq6-cv rq6-report explore explore-cv
+.PHONY: test verify verify-quick demo smoke p1 points cmems gfw emodnet coast manifest p2 features catch taxa litter targets env effort blocks p3 folds nndm cv evaluate p4 explain explain-report p5 size sensitivity ori ori-report rq6 rq6-cv rq6-report explore explore-cv
 
 PY = PYTHONPATH=src .venv/bin/python -W ignore
 
 test:
 	.venv/bin/python -m pytest
+
+# Integrity hashes + fresh recomputation of LightGBM A4 under spatial CV,
+# compared with Table 4.1 and with the stored P3 run (needs `make p1 p2 folds`).
+verify:
+	$(PY) -m verify --jobs $(JOBS)
+
+verify-quick:
+	$(PY) -m verify --seeds 0 --jobs $(JOBS)
+
+# Interactive demo (needs P1-P5 outputs and requirements-demo.txt)
+demo:
+	.venv/bin/jupyter lab notebooks/demo.ipynb
 
 # P1: raw environmental data at the 2,329 haul points, then the hash manifest.
 # Copernicus needs COPERNICUSMARINE_SERVICE_* in .env; GFW needs GFW_API_TOKEN.
