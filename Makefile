@@ -116,6 +116,7 @@ ori:
 
 ori-report:
 	$(PY) -m ori.validate
+	$(PY) -m ori.components
 
 # --- RQ6 sensitivity analyses (PREREGISTRATION §9, C12, C23-C27; needs P5)
 RQ6_SETTINGS = extended no_datatype_c no_depth_mismatch block75 block225
