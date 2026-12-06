@@ -139,3 +139,25 @@ def test_semivariogram_uses_only_same_survey_year_pairs():
     v = semivariogram(d, np.array([0.0, 2.0, 100.0]))
     assert v.pairs.sum() == 1
     assert v.gamma.dropna().iloc[0] == pytest.approx(2.0)
+
+
+def test_csd_detrending_variants():
+    t = pd.date_range("2000-01-01", periods=120, freq="MS")
+    rng = np.random.default_rng(0)
+    noise = rng.normal(size=120)
+    trend = pd.DataFrame({"a": noise + 0.5 * np.arange(120)}, index=t)
+    sd_lin, _ = csd(trend, 36, "linear")
+    sd_raw, _ = csd(pd.DataFrame({"a": noise}, index=t), 36, "linear")
+    assert np.allclose(sd_lin.dropna(), sd_raw.dropna())        # a linear trend is removed exactly
+    sd_g, ac_g = csd(trend, 36, "gaussian")
+    shifted, _ = csd(pd.DataFrame({"a": noise + 100.0}, index=t), 36, "gaussian")
+    noise_g, _ = csd(pd.DataFrame({"a": noise}, index=t), 36, "gaussian")
+    assert np.allclose(shifted.dropna(), noise_g.dropna())     # a constant level is removed exactly
+    raw_sd = pd.Series(trend.a.to_numpy()).rolling(36).std().shift(1).to_numpy()
+    assert (sd_g.a.to_numpy()[36:] < 0.6 * raw_sd[36:]).all()  # most of a steep trend removed
+    sd_d, ac_d = csd(trend, 36, "diff")
+    assert np.isclose(sd_d.a.iloc[36], np.diff(noise[:36]).std(ddof=1))
+    assert ac_d.a.dropna().mean() < -0.3                         # differenced white noise: rho1 = -0.5
+    assert sd_g.a.iloc[:36].isna().all() and sd_d.a.iloc[:36].isna().all()
+    with pytest.raises(ValueError):
+        csd(trend, 36, "loess")

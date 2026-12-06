@@ -32,6 +32,7 @@ SITES = ROOT / "data" / "interim" / "cmems_sites.csv"
 OUT = ROOT / "data" / "interim" / "env_features.parquet"
 
 CSD_WINDOW = 60
+GAUSS_SD_MONTHS = 12.0
 LAGS = (3, 6, 12)
 
 
@@ -51,17 +52,31 @@ def lag_mean(w: pd.DataFrame, n: int) -> pd.DataFrame:
     return w.rolling(n, min_periods=n).mean().shift(1)
 
 
-def csd(anom: pd.DataFrame, window: int = CSD_WINDOW) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """SD and lag-1 autocorrelation of linearly detrended anomalies.
+def csd(anom: pd.DataFrame, window: int = CSD_WINDOW,
+        detrend: str = "linear") -> tuple[pd.DataFrame, pd.DataFrame]:
+    """SD and lag-1 autocorrelation of detrended anomalies.
 
-    Row t holds the statistics of months t-window .. t-1.
+    Row t holds the statistics of months t-window .. t-1. Detrending within
+    the window: "linear" (primary), "gaussian" (Gaussian kernel smoother, SD
+    GAUSS_SD_MONTHS) or "diff" (first differences); the last two are RQ6
+    variants (PREREGISTRATION C25).
     """
     a = anom.to_numpy()
     win = sliding_window_view(a, window, axis=0)          # (T-w+1, ids, w)
-    x = np.arange(window) - (window - 1) / 2
-    ym = win.mean(axis=-1, keepdims=True)
-    slope = ((win - ym) * x).sum(axis=-1, keepdims=True) / (x ** 2).sum()
-    r = win - ym - slope * x
+    if detrend == "linear":
+        x = np.arange(window) - (window - 1) / 2
+        ym = win.mean(axis=-1, keepdims=True)
+        slope = ((win - ym) * x).sum(axis=-1, keepdims=True) / (x ** 2).sum()
+        r = win - ym - slope * x
+    elif detrend == "gaussian":
+        t = np.arange(window)
+        k = np.exp(-0.5 * ((t[:, None] - t[None, :]) / GAUSS_SD_MONTHS) ** 2)
+        r = win - win @ (k / k.sum(1, keepdims=True)).T
+    elif detrend == "diff":
+        r = np.diff(win, axis=-1)
+    else:
+        raise ValueError(detrend)
+    r = r - r.mean(axis=-1, keepdims=True)                # no-op for "linear"
     sd = r.std(axis=-1, ddof=1)
     r0, r1 = r[..., :-1], r[..., 1:]
     ac1 = (r0 * r1).sum(axis=-1) / np.sqrt((r0 ** 2).sum(axis=-1) * (r1 ** 2).sum(axis=-1))

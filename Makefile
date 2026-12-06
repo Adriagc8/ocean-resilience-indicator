@@ -1,4 +1,4 @@
-.PHONY: test smoke p1 points cmems gfw emodnet coast manifest p2 features catch taxa litter targets env effort blocks p3 folds nndm cv evaluate p4 explain explain-report p5 size sensitivity ori ori-report
+.PHONY: test smoke p1 points cmems gfw emodnet coast manifest p2 features catch taxa litter targets env effort blocks p3 folds nndm cv evaluate p4 explain explain-report p5 size sensitivity ori ori-report rq6 rq6-cv rq6-report
 
 PY = PYTHONPATH=src .venv/bin/python -W ignore
 
@@ -104,4 +104,17 @@ ori:
 
 ori-report:
 	$(PY) -m ori.validate
+
+# --- RQ6 sensitivity analyses (PREREGISTRATION §9, C12, C23-C27; needs P5)
+RQ6_SETTINGS = extended no_datatype_c no_depth_mismatch block75 block225
+rq6: rq6-cv rq6-report
+
+rq6-cv:
+	for s in $(RQ6_SETTINGS); do \
+		$(PY) -m models.cv --setting $$s --schemes spatial --models rf lgbm mean --jobs $(JOBS) || exit 1; \
+	done
+
+rq6-report:
+	$(PY) -m models.robustness
+	$(PY) -m ori.robustness
 
