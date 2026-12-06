@@ -71,3 +71,7 @@ The pre-registration is append-only: the first 9,635 bytes were frozen with the 
 ## Data sources and licences
 
 See [data/LICENCES.md](data/LICENCES.md) for the sources and their licences, and [data/DATRAS_SNAPSHOT.md](data/DATRAS_SNAPSHOT.md) for the audit of the DATRAS snapshot used. Global Fishing Watch, FishBase and SeaLifeBase data are licensed for non-commercial use only.
+
+## Licence
+
+Copyright © 2026 Adrià González Copado. Licensed under [CC BY-NC-ND 4.0](LICENSE), the same licence as the thesis. You may share it with attribution, for non-commercial purposes, without modifications. Third-party data keep their own licences.
