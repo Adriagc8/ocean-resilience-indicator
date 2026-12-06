@@ -1,0 +1,19 @@
+[project]
+name = "ocean-resilience-tfm"
+version = "0.1.0"
+description = "ML for ocean resilience: plastic, biodiversity, oceanography (UOC TFM)"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "pandas",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+cmems = ["copernicusmarine"]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

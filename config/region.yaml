@@ -1,0 +1,9 @@
+# Frozen analysis window — Gates 1–3
+surveys: [SP-NORTH, EVHOE]
+start_year: 2012
+end_year: 2022
+primary_n: 1995
+extended_n: 2329
+# Headline densities use wing-swept area throughout (D17). Never mix with door.
+density_denominator: wing
+valid_haul_codes: [V]

@@ -1,0 +1,40 @@
+# Endpoints and variables. Credentials via env vars, never here.
+
+cmems:
+  # IBI reanalysis v202511: 0.027 deg grid, one dataset per variable group.
+  # Variable list and extraction levels live in src/matching/cmems_extract.py
+  # (SPECS). Series 2007-01..2022-12 at each haul site; only the server chunks
+  # holding sites are read (public spatially chunked ARCO Zarr store).
+  version: "202511"
+  physics:
+    product: IBI_MULTIYEAR_PHY_005_002
+    datasets: [temp, sal, cur, mld, ssh]   # cmems_mod_ibi_phy-<g>_my_0.027deg_P1M-m
+    static: cmems_mod_ibi_phy_my_0.027deg-3D_static
+  biogeochemistry:
+    product: IBI_MULTIYEAR_BGC_005_003
+    datasets: [o2, nut, plankton]          # cmems_mod_ibi_bgc-<g>_my_0.027deg_P1M-m
+  # Bottom = model level nearest the recorded haul depth, capped at the model
+  # floor; nearest wet cell. Not the product's bottomT (blank below ~260-500 m).
+  bottom_rule: nearest_level_to_haul_depth_capped_at_model_floor
+  period: [2007-01, 2022-12]
+  cache_dir: data/raw/cmems
+
+gfw:
+  api: 4wings v3 report
+  dataset: public-global-fishing-effort (v5.0 at retrieval)
+  resolution: 0.1 deg, monthly, by gear type, 2012..2022
+  token_env: GFW_API_TOKEN
+  cache_dir: data/raw/gfw
+
+emodnet_bathymetry:
+  wcs: https://ows.emodnet-bathymetry.eu/wcs
+  coverage: emodnet__mean_2022
+  cache_dir: data/raw/emodnet
+
+naturalearth:
+  layers: [ne_10m_coastline, ne_10m_rivers_lake_centerlines, ne_10m_rivers_europe]
+  cache_dir: data/raw/naturalearth
+
+datras:
+  base: https://datras.ices.dk/WebServices/DATRASWebService.asmx
+  cache_dir: feasibility/cache

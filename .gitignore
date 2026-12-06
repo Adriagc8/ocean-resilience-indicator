@@ -1,0 +1,47 @@
+# Credentials — must exist before the first commit
+.env
+.env.local
+*.pem
+
+# Copernicus Marine client cache
+.copernicusmarine/
+.copernicus-marine-client/
+
+# Raw and bulky data (never in git history)
+data/raw/**
+!data/raw/.gitkeep
+data/interim/**
+!data/interim/.gitkeep
+*.nc
+*.zarr
+*.zarr/
+*.parquet
+!data/processed/.gitkeep
+
+# DATRAS XML cache
+feasibility/cache/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Model outputs (regenerable, large)
+data/results/
+
+# Local only: thesis drafts, tutor feedback and internal planning notes
+moduls/
+tutor_reviews/
+background/
+superseded_catalan/
+/0[0-9]_*.md
