@@ -275,3 +275,48 @@ E6a did not support a shared-sampling explanation of the positive plastic coeffi
   - *inconclusive*: otherwise.
 - *Also reported, descriptively*: the within-station correlation of the two plastic terms, after station and survey × year fixed effects.
 
+### 2026-11-26 — Exploratory analysis E8: operational ORI variant (written before computing it)
+
+E2, E4 and E5 suggested three changes towards an ORI that can be used in production:
+- the demersal community is predictable, while the total fish target is not: spatial-CV R² 0.23 per haul and 0.26 per station, and the gate passes;
+- station means are more reliable than single hauls;
+- the expert-style weights (W5) track the size indicators best.
+
+E8 builds that variant (ORI-op) and checks it. It is exploratory. The registered ORI, ORI v1 of §8 and C14–C22, and the verdicts of H1–H6 are unchanged.
+
+**Unit.** Stations (E0) with at least 3 primary-set hauls, the 291 stations of E4. Scaling, as in C15: clip((x − P5) / (P95 − P5), 0.01, 1) over the stations.
+
+**Components.**
+- *C_op*: the mean of the scaled station means of `log_demersal_biomass_density` and `shannon_demersal` (E2).
+- *S_op* (resistance proxy, the C16 route at station scale):
+  - Models: the E4 LightGBM A4 models for demersal biomass (stored configurations, 5 seeds × 5 folds), refitted. The refit must reproduce the stored E4 predictions to within 1e-6.
+  - Gradient: for each station, the interventional SHAP gradient of each admitted pressure (central difference, ±0.25 SD, background of 100 training stations), from the 5 models whose test fold contains the station. |gradient| is averaged over the 5 models.
+  - S_op = mean over admitted pressures of (1 − scaled |gradient|).
+  - Admitted pressures: those of A2 + A3 whose ALE contrast P10→P90, computed on the training stations, is negative in at least 20 of the 25 models (the C4 rule at station scale).
+  - LightGBM is used instead of ridge, although ridge was equally accurate in E4: a linear model has the same sensitivity at every station, so it cannot rank resistance.
+  - Fallback if no pressure is admitted: no S_op, and ORI-op = C_op and R only, with W5 renormalised to 2/3 and 1/3.
+- *R_op*: the station median of the haul R of ORI v1 (C17, unchanged; 60-month window, linear detrending).
+
+**Weights.**
+- W1 (equal).
+- W4_op: shares of mean |interventional SHAP| of the station LightGBM A4 models, grouped by component with the C7 mapping.
+- W5 (0.5 / 0.25 / 0.25), the declared primary.
+- ORI-op is the weighted geometric mean, as in §8.
+
+**Area of applicability.** The dissimilarity index of C20 computed on the station A4 features, weighted by the station mean |SHAP|, with spatial folds of seed 0. Stations outside get no S_op and no ORI-op.
+
+**Checks.**
+- *(v1) Validity.* Spearman ρ of ORI-op (W5) with the station means of LFI, mean length and mean maximum length (C9 indicators, as in E5), Holm over the three. Met if at least 2 of the 3 are positive with Holm p < 0.05 and positive in both surveys.
+  Also reported, descriptively: the paired bootstrap (2,000 draws over stations) of |ρ ORI-op| − |ρ station ORI v1 W5| (E5), on stations in both.
+- *(v2) Reliability.* Test–retest Spearman ρ, over stations with hauls in both halves, between ORI-op (W5) from even years and from odd years:
+  - C from half means and R from half medians;
+  - S from the gradients of the same fold models evaluated at the half-mean features;
+  - all scaled with the full-period P5/P95 bounds.
+  Met if ρ ≥ 0.7.
+- *(v3) Rank robustness.* Minimum pairwise Spearman ρ of the station rankings under W1, W4_op and W5. Met if ≥ 0.7.
+- *Verdict.* "Operationally adequate" if (v1), (v2) and (v3) are all met; otherwise the failing checks are named.
+
+**Limitations stated in advance.**
+- The demersal target and the station scale were chosen from E2 and E4 on predictability, not on the size indicators.
+- The weighting, W5, was chosen after E5 had shown it tracks the same size indicators best. For the weighting, (v1) is therefore not an independent test.
+- There is no temporal or external hold-out.
