@@ -1,4 +1,4 @@
-.PHONY: test smoke p1 points cmems gfw emodnet coast manifest p2 features catch taxa litter targets env effort blocks p3 folds nndm cv evaluate
+.PHONY: test smoke p1 points cmems gfw emodnet coast manifest p2 features catch taxa litter targets env effort blocks p3 folds nndm cv evaluate p4 explain explain-report
 
 PY = PYTHONPATH=src .venv/bin/python -W ignore
 
@@ -79,4 +79,14 @@ cv:
 
 evaluate:
 	$(PY) -m models.evaluate --target $(TARGET)
+
+# --- P4: explainability (needs the P3 spatial results)
+p4: explain explain-report
+
+explain:
+	$(PY) -m explain.run --jobs $(JOBS)
+
+explain-report:
+	$(PY) -m explain.evaluate --target log_fish_biomass_density
+	$(PY) -m explain.evaluate --target shannon
 
