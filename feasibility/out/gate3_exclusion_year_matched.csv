@@ -1,0 +1,11 @@
+variable,n_included,n_excluded,median_incl,median_excl,cliffs_delta,ci_low,ci_high,p_value,flag,quotable
+RESPONSE · Species richness,206,55,32.0,31.0,0.076,-0.075,0.225,0.38538725540759555,negligible,True
+RESPONSE · Shannon diversity,206,55,1.697,1.6026,0.04,-0.128,0.219,0.6459315790931219,negligible,True
+RESPONSE · Biomass per km towed,204,55,10.7442,10.3748,0.203,0.011,0.374,0.02071468213901559,SMALL,True
+RESPONSE · Abundance per km towed,204,55,7.1248,6.5699,0.056,-0.12,0.221,0.5235621389834129,negligible,True
+"context · Biomass (raw, effort-confounded)",206,55,129547.5,89775.0,0.222,0.047,0.386,0.011526605063717834,SMALL,True
+PRESSURE · Plastic per km towed,178,46,0.7366,0.3885,0.372,0.212,0.527,9.86961669549384e-05,MEDIUM,True
+PRESSURE · Plastic density (door area),83,24,2.5635,1.6197,0.558,0.359,0.737,3.289176183284452e-05,LARGE (UNDERPOWERED n=24),False
+"context · Plastic items (raw, effort-confounded)",178,46,3.0,1.5,0.372,0.21,0.52,8.765945340353776e-05,MEDIUM,True
+EFFORT · Tow distance (m),206,55,2791.5,2779.0,0.052,-0.13,0.214,0.5530874520325045,negligible,True
+EFFORT · Door-swept area (km²),101,28,0.2611,0.2686,-0.093,-0.328,0.156,0.4559258298647164,negligible (UNDERPOWERED n=28),False

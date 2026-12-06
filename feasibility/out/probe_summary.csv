@@ -1,0 +1,10 @@
+survey,year,quarter,n_hauls,n_litter_rows,litter_op
+EVHOE,2023,4,143,0,-
+EVHOE,2024,4,158,0,-
+EVHOE,2025,4,153,0,-
+SP-NORTH,2023,4,127,292,getLitterAssessmentOutput
+SP-NORTH,2024,4,127,288,getLitterAssessmentOutput
+SP-NORTH,2025,4,122,284,getLitterAssessmentOutput
+SP-PORC,2023,3,97,0,-
+SP-PORC,2024,3,72,0,-
+SP-PORC,2025,3,84,0,-

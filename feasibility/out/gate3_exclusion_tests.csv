@@ -1,0 +1,8 @@
+variable,n_included,n_excluded,median_incl,median_excl,cliffs_delta,ci_low,ci_high,p_value,flag,quotable
+Plastic items (raw count),2059,707,3.0,3.0,0.071,0.021,0.119,0.004632258108227944,negligible,True
+Litter items (raw count),2059,707,3.0,4.0,-0.048,-0.098,0.001,0.05306971913091369,negligible,True
+Species richness,2160,801,27.0,28.0,-0.049,-0.099,-0.001,0.03885747297288477,negligible,True
+Shannon diversity,2160,801,1.472,1.4682,-0.0,-0.049,0.052,0.9891703466786074,negligible,True
+Depth (m),2207,808,143.0,151.0,-0.064,-0.106,-0.019,0.006940600082645513,negligible,True
+Latitude,2211,808,44.5609,43.8495,0.174,0.133,0.215,2.4653885559331293e-13,SMALL,True
+Tow distance (m),2208,673,3265.0,2801.0,0.173,0.12,0.224,9.977610800321997e-12,SMALL,True

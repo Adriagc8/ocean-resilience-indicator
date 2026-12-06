@@ -1,0 +1,11 @@
+survey,variable,n_included,n_excluded,median_incl,median_excl,cliffs_delta,ci_low,ci_high,flag,quotable
+EVHOE,Depth (m),1194,308,133.0,134.5,0.001,-0.077,0.08,negligible,True
+EVHOE,Latitude,1198,308,47.641,47.4969,0.014,-0.054,0.075,negligible,True
+EVHOE,Plastic items (raw),1186,280,4.0,3.0,0.139,0.069,0.214,negligible,True
+EVHOE,Plastic density (common denom.),1105,178,2.7109,2.2504,0.186,0.094,0.283,SMALL,True
+EVHOE,Species richness,1180,306,26.0,22.0,0.376,0.314,0.437,MEDIUM,True
+SP-NORTH,Depth (m),1013,500,170.0,170.0,0.012,-0.045,0.07,negligible,True
+SP-NORTH,Latitude,1013,500,43.6222,43.5998,0.032,-0.033,0.093,negligible,True
+SP-NORTH,Plastic items (raw),873,427,2.0,2.0,-0.073,-0.148,0.001,negligible,True
+SP-NORTH,Plastic density (common denom.),777,335,2.1526,2.2703,-0.104,-0.175,-0.033,negligible,True
+SP-NORTH,Species richness,980,495,29.0,31.0,-0.196,-0.253,-0.141,SMALL,True

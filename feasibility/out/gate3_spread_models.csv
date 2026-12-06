@@ -1,0 +1,5 @@
+level,key,n_train,cv_r2,cv_rmse_m,mean_wingspread_m
+survey|gear,EVHOE|GOV,1124,0.252,1.663,20.51
+survey|gear,SP-NORTH|BAK,906,0.814,0.741,20.01
+survey,EVHOE,1124,0.252,1.663,20.51
+survey,SP-NORTH,906,0.814,0.741,20.01
