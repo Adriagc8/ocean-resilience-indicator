@@ -1,0 +1,65 @@
+column,block,unit,source,description,model_feature
+_key,auxiliary,,,,False
+survey,design,-,DATRAS HH,"Survey (SP-NORTH, EVHOE); also fixes the gear",True
+year,design,year,DATRAS HH,Survey year,True
+quarter,auxiliary,,,,False
+date,auxiliary,,,,False
+lat,auxiliary,,,,False
+lon,auxiliary,,,,False
+analysis_primary,auxiliary,,,,False
+analysis_extended,auxiliary,,,,False
+exclusion,auxiliary,,,,False
+Gear,auxiliary,,,,False
+datatype_c,auxiliary,,,,False
+swept_area_km2,auxiliary,,,,False
+swept_area_source,auxiliary,,,,False
+coord_source,auxiliary,,,,False
+depth_source,auxiliary,,,,False
+site,auxiliary,,,,False
+offset_km,auxiliary,,,,False
+time_offset_days,auxiliary,,,,False
+depth_offset_m,auxiliary,,,,False
+depth_mismatch_50m,auxiliary,,,,False
+emodnet_depth_m,auxiliary,,,,False
+nearest_river,auxiliary,,,,False
+plastic_items,auxiliary,,,,False
+litter_items,auxiliary,,,,False
+fishing_plastic_items,auxiliary,,,,False
+log_fishing_plastic_density,auxiliary,,,,False
+plastic_share,auxiliary,,,,False
+fish_biomass_kg,auxiliary,,,,False
+fish_n,auxiliary,,,,False
+coverage,auxiliary,,,,False
+depth_m,A0_geography,m,DATRAS HH / EMODnet,Haul depth; EMODnet where not recorded,True
+dist_coast_km,A0_geography,km,Natural Earth,Distance to coastline,True
+temp_bottom_anom,A1_ocean,degC,CMEMS IBI PHY,Bottom temperature anomaly vs 2007-2022 monthly climatology,True
+temp_bottom_mean12,A1_ocean,degC,CMEMS IBI PHY,"Mean bottom temperature, 12 months before the haul",True
+sal_bottom,A1_ocean,psu,CMEMS IBI PHY,"Bottom salinity, haul month",True
+o2_bottom,A1_ocean,mmol m-3,CMEMS IBI BGC,"Bottom dissolved oxygen, haul month",True
+o2_bottom_mean12,A1_ocean,mmol m-3,CMEMS IBI BGC,"Mean bottom oxygen, 12 months before the haul",True
+cur_bottom,A1_ocean,m s-1,CMEMS IBI PHY,"Bottom current speed, haul month",True
+mld,A1_ocean,m,CMEMS IBI PHY,"Mixed layer depth, haul month",True
+strat,A1_ocean,degC,CMEMS IBI PHY,Stratification: surface minus bottom temperature,True
+chl_surface_anom,A1_ocean,mg m-3,CMEMS IBI BGC,Surface chlorophyll anomaly,True
+chl_surface_mean6,A1_ocean,mg m-3,CMEMS IBI BGC,"Mean surface chlorophyll, 6 months before the haul",True
+npp_mean12,A1_ocean,mg C m-2 d-1,CMEMS IBI BGC,"Mean net primary production 0-200 m, 12 months before",True
+no3_bottom,A1_ocean,mmol m-3,CMEMS IBI BGC,"Bottom nitrate, haul month",True
+ssh_anom,A1_ocean,m,CMEMS IBI PHY,Sea surface height anomaly,True
+log_plastic_density,A2_plastic,log1p(items km-2),DATRAS litter,Plastic items per km2 wing-swept area,True
+log_nonplastic_density,A2_plastic,log1p(items km-2),DATRAS litter,Non-plastic litter items per km2 wing-swept area,True
+log_trawl_h_3x3,A3_fishing,log1p(h),GFW v5.0,"Trawler hours, mean of 3x3 0.1-deg cells, haul year",True
+log_fish_h_cell,A3_fishing,log1p(h),GFW v5.0,"All-gear fishing hours, haul cell, haul year",True
+slope_deg,A4_context,deg,EMODnet DTM 2022,Seabed slope within ~1 km,True
+dist_river_mouth_km,A4_context,km,Natural Earth,Distance to nearest major river mouth,True
+temp_bottom_sd60,A4_context,degC,CMEMS IBI PHY,"SD of detrended bottom-temperature anomaly, 60 months before",True
+temp_bottom_ac1_60,A4_context,-,CMEMS IBI PHY,"Lag-1 autocorrelation of the same, 60 months before",True
+o2_bottom_sd60,A4_context,mmol m-3,CMEMS IBI BGC,"SD of detrended bottom-oxygen anomaly, 60 months before",True
+o2_bottom_ac1_60,A4_context,-,CMEMS IBI BGC,"Lag-1 autocorrelation of the same, 60 months before",True
+log_fish_biomass_density,target,log1p(kg km-2),DATRAS HL,"Fish biomass per km2 wing-swept area (primary target, D7/D8)",False
+shannon,target,nats,DATRAS HL,Shannon diversity of fish (secondary target),False
+q0,target,taxa,DATRAS HL,Fish richness (Hill q=0),False
+q1,target,effective taxa,DATRAS HL,Hill q=1 (exp Shannon),False
+q2,target,effective taxa,DATRAS HL,Hill q=2 (inverse Simpson),False
+pielou,target,-,DATRAS HL,Pielou evenness,False
+q0_cov,target,taxa,DATRAS HL,Richness at sample coverage 0.99 (sensitivity variant),False
+log_fish_n_density,target,log1p(ind km-2),DATRAS HL,Fish individuals per km2 wing-swept area,False

@@ -1,0 +1,14 @@
+{
+  "target": "log_fish_biomass_density",
+  "n_hauls": 1993,
+  "residual_sd": 1.1419421900597422,
+  "nugget": 0.7648,
+  "partial_sill": 0.6169,
+  "practical_range_km": 264.5811,
+  "block_side_km": 150.0,
+  "bounds_km": [
+    30.0,
+    150.0
+  ],
+  "nugget_to_sill": 0.554
+}
