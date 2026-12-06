@@ -162,3 +162,17 @@ Written after P4 (`reports/P4_summary.md`) and before computing any ORI componen
 
 **C22. Map.** Median haul ORI (W4) per 0.1° cell and year; multi-year map = median over years; every cell with at least one haul inside the AOA.
 
+### 2026-11-02 — Clarifications for the sensitivity analyses (RQ6, §9)
+
+Written after the P5 core results (`reports/P5_summary.md`) and before any sensitivity computation. A result is called robust to a factor if its verdict under every level of that factor equals the primary verdict; for rankings, if the Spearman ρ with the primary cell ranking is ≥ 0.7 (the C19 threshold).
+
+**C23. Model-level settings** (C12). Primary target only; spatial block CV with seeds 0–4, the same fold-balancing procedure (folds rebuilt for each setting), tuning budget and §6 decision rule; random forest, LightGBM and the global mean; all six feature sets. Settings: (i) extended set (2,327 hauls); (ii) primary set without the 153 DataType C hauls; (iii) primary set without the depth-mismatch hauls (model bottom level more than 50 m from the recorded depth; the 175 of §9 are counted on the extended set, 131 of them are in the primary set); (iv) block side 75 km and (v) 225 km, applied to both the outer and the inner (tuning) splits. Tests: H1 and H3 as in P3; the §8 gate as random forest and LightGBM A4 against the global mean (a two-test Holm family); H2 is not testable because ridge and GAM are not rerun; H4 is reported with path-dependent TreeSHAP only, descriptively.
+
+**C24. `q0_cov` in C.** Observed richness is not part of the primary C (C9, §2), so the §9 factor is implemented as adding the coverage-standardised richness: C_q0 = mean of the scaled log biomass density, `q0_cov`, q1 and q2; the 48 primary-set hauls without `q0_cov` take the mean of the other three.
+
+**C25. CSD window and detrending.** R is recomputed from the reanalysis series for every combination of window (36, 60, 84 months, always ending the month before the haul) and detrending of the deseasonalised anomaly within the window (linear, the primary; Gaussian kernel smoother with SD 12 months; first differences), i.e. 9 variants including the primary. Only R changes: the model features, S, W4 and the AOA stay at the primary specification. The series start in January 2007, so with 84 months hauls before January 2014 get no R; every comparison uses the hauls common to the variants compared. Reported per variant: H6 (a)–(c), ρ of the W4 cell ranking with the primary, and the SP-NORTH ORI trend with year.
+
+**C26. Spatial-proxy stratification.** Besides k = 4 and 16 (C21), Moran's I (k = 8) and residual variance are computed per survey × depth stratum (shelf < 200 m, slope ≥ 200 m) × year, for strata-years with at least 20 hauls; the trend with year is reported per survey × stratum.
+
+**C27. Data subsets at the ORI level.** H6 is recomputed on the primary-set hauls without DataType C and without depth mismatch, with components and weights unchanged.
+
