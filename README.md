@@ -83,6 +83,8 @@ It needs the outputs of `make p1 p2 p3 p4 p5 explore`.
 make demo
 ```
 
+The interactive part of the thesis is also published as a web page, with no installation: **https://adriagc8.github.io/ocean-resilience-indicator/**. It recomputes in the browser the ORI map and its external validation (H6) for any weights, shows the components, SHAP contributions and pressure effects of any haul, and the component validation (C28) and resistance diagnostic (E9). Only derived results are published (`docs/data.json`); fishing hours are shown by fifth only. `make web` regenerates the data and checks that the page reproduces the thesis numbers; `make web-serve` serves it locally on port 8000.
+
 Integrity checks:
 
 ```bash

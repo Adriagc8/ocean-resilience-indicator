@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocean Resilience Indicator: interactive results</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="viz-root">
+<header>
+  <h1>Ocean Resilience Indicator: interactive results</h1>
+  <p class="lead">Companion to the master's thesis <em>Machine Learning for Ocean Resilience Assessment Using Plastic Pollution, Biodiversity and Oceanographic Data</em> (Universitat Oberta de Catalunya, 2026). The indicator (ORI) combines three components measured on 1,905 bottom-trawl hauls in the Cantabrian Sea and the Bay of Biscay, 2012–2022: <strong>condition</strong> C (fish biomass and diversity), a <strong>resistance proxy</strong> S (how little the modelled fish biomass responds to litter and trawling) and <strong>recovery</strong> R (stability of the local ocean conditions). Everything on this page is recomputed in your browser from those components.</p>
+  <p class="links"><a href="https://github.com/Adriagc8/ocean-resilience-indicator">Code and full pipeline</a> · <a href="https://github.com/Adriagc8/ocean-resilience-indicator/blob/main/notebooks/demo.ipynb">Demo notebook</a> (models, live refit) · <code>make verify</code> recomputes the headline model from scratch</p>
+</header>
+
+<main>
+<section id="weights">
+  <h2>1. Weight the indicator</h2>
+  <p>ORI = C<sup>w<sub>C</sub></sup> · S<sup>w<sub>S</sub></sup> · R<sup>w<sub>R</sub></sup>, with w<sub>R</sub> = 1 − w<sub>C</sub> − w<sub>S</sub>. Start from one of the five weighting schemes of the thesis or move the sliders. The map shows the median per 0.1° cell (median per cell and year, then over years). Click the map to inspect the nearest haul.</p>
+  <div class="grid">
+    <div class="controls">
+      <div class="field">
+        <span class="label">Scheme</span>
+        <div class="seg" id="schemes" role="group" aria-label="Weighting scheme"></div>
+        <p class="hint" id="scheme-note"></p>
+      </div>
+      <div class="field">
+        <label for="wC">w<sub>C</sub> condition <output id="wC-out"></output></label>
+        <input type="range" id="wC" min="0" max="1" step="0.01">
+      </div>
+      <div class="field">
+        <label for="wS">w<sub>S</sub> resistance proxy <output id="wS-out"></output></label>
+        <input type="range" id="wS" min="0" max="1" step="0.01">
+      </div>
+      <div class="field">
+        <span class="label">w<sub>R</sub> recovery <output id="wR-out"></output></span>
+        <div class="bar3" id="wbar" aria-hidden="true"><i class="c"></i><i class="s"></i><i class="r"></i></div>
+      </div>
+      <div class="field">
+        <label for="layer">Map shows</label>
+        <select id="layer">
+          <option value="ori">ORI with these weights</option>
+          <option value="C">Condition C</option>
+          <option value="S">Resistance proxy S</option>
+          <option value="R">Recovery R</option>
+          <option value="S_a">Resistance, common window S-a (E9, exploratory)</option>
+        </select>
+      </div>
+      <h3>External validation (H6)</h3>
+      <p class="hint">Spearman correlation, at haul level, with three size-based indicators of the fish community that do not enter the ORI. Higher is better.</p>
+      <table id="h6"></table>
+      <p class="hint" id="agree"></p>
+    </div>
+    <figure class="mapbox">
+      <canvas id="map" width="560" height="620" aria-label="Map of the indicator per 0.1 degree cell"></canvas>
+      <div class="legend" id="legend"></div>
+      <figcaption id="map-caption"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="haul">
+  <h2>2. One haul</h2>
+  <p id="haul-head" class="haul-head"></p>
+  <div class="grid3">
+    <div>
+      <h3>Components and ORI</h3>
+      <table id="comp"></table>
+    </div>
+    <div>
+      <h3>What drives its predicted fish biomass</h3>
+      <p class="hint">SHAP contributions (top 10), mean of the five LightGBM models that held this haul out. Units: log fish biomass.</p>
+      <svg id="shap" role="img" aria-label="SHAP contributions of this haul"></svg>
+    </div>
+    <div>
+      <h3>Pressure effects in the model</h3>
+      <p class="hint">Accumulated local effects (median of 25 models). The dot marks this haul for the litter pressures; fishing pressure is shown only by fifth.</p>
+      <div id="ale" class="ale"></div>
+    </div>
+  </div>
+</section>
+
+<section id="components">
+  <h2>3. The components on their own</h2>
+  <div class="grid2">
+    <div>
+      <h3>Validation of each component (C28)</h3>
+      <p class="hint">Spearman ρ with the size indicators, 1,905 hauls. Validated = positive and significant in both surveys for at least two indicators.</p>
+      <table id="c28"></table>
+      <p>Only condition passes. The validity of the ORI comes from C, which is why weightings that favour condition (W5) correlate best.</p>
+    </div>
+    <div>
+      <h3>Why the resistance proxy fails</h3>
+      <svg id="e9" role="img" aria-label="Mean S and S-a by fifth of trawling pressure"></svg>
+      <p>S is the slope of the modelled response at the haul's <em>own</em> pressure. Where trawling is heavy the response is already flat, so S is high: it partly rewards places that are already heavily fished. Recomputing it over the <em>same</em> pressure window for every haul (S-a, exploratory analysis E9) removes this, but S-a is not related to the size indicators either. It is a better-behaved score, not yet a validated measure of resistance.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><strong>Status of the results.</strong> All hypotheses were pre-registered; their verdicts are final. Analyses E1–E9 are exploratory and are labelled as such. Only derived results are published here, no raw source data.</p>
+  <p><strong>Data credits.</strong> Survey data: ICES DATRAS, surveys SP-NORTH (IEO-CSIC) and EVHOE (Ifremer), CC BY 4.0. Generated using E.U. Copernicus Marine Service Information: IBI reanalysis, <a href="https://doi.org/10.48670/moi-00029">doi:10.48670/moi-00029</a> and <a href="https://doi.org/10.48670/moi-00028">doi:10.48670/moi-00028</a>. Fishing effort: <a href="https://globalfishingwatch.org">Powered by Global Fishing Watch</a> (CC BY-NC 4.0). Bathymetry: EMODnet Bathymetry Consortium (2022), DTM 2022, CC BY 4.0. Species traits: FishBase (Froese &amp; Pauly 2025) and SeaLifeBase (Palomares &amp; Pauly 2025), CC BY-NC 4.0. Taxonomy: WoRMS Editorial Board (2026), CC BY 4.0. Coastline: Made with Natural Earth.</p>
+  <p>Non-commercial use only. Code and page: Adrià González Copado, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</p>
+</footer>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

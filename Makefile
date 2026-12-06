@@ -1,4 +1,4 @@
-.PHONY: test verify verify-quick demo smoke p1 points cmems gfw emodnet coast manifest p2 features catch taxa litter targets env effort blocks p3 folds nndm cv evaluate p4 explain explain-report p5 size sensitivity ori ori-report rq6 rq6-cv rq6-report explore explore-cv
+.PHONY: test verify verify-quick demo web web-serve smoke p1 points cmems gfw emodnet coast manifest p2 features catch taxa litter targets env effort blocks p3 folds nndm cv evaluate p4 explain explain-report p5 size sensitivity ori ori-report rq6 rq6-cv rq6-report explore explore-cv
 
 PY = PYTHONPATH=src .venv/bin/python -W ignore
 
@@ -16,6 +16,15 @@ verify-quick:
 # Interactive demo (needs P1-P5 outputs and requirements-demo.txt)
 demo:
 	.venv/bin/jupyter lab notebooks/demo.ipynb
+
+# Interactive results page (docs/, published with GitHub Pages): export the
+# derived data, check that the page's JavaScript reproduces the thesis numbers.
+web:
+	$(PY) -m web.export
+	node tests/web_check.mjs
+
+web-serve:
+	python3 -m http.server 8000 -d docs
 
 # P1: raw environmental data at the 2,329 haul points, then the hash manifest.
 # Copernicus needs COPERNICUSMARINE_SERVICE_* in .env; GFW needs GFW_API_TOKEN.
