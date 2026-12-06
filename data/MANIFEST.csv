@@ -824,3 +824,6 @@ feasibility/cache/getSurveyYearQuarterList__fa105cd493e7ccdbcf9e.xml,366a6f3a73c
 feasibility/cache/getSurveyYearQuarterList__faf60f0fd507bf723aaf.xml,7358890517f6d9b59d9fa984fe485e227d160cc6be1a3ae53f8d551236680753,561,ICES DATRAS web services,2026-08-16
 feasibility/cache/getSurveyYearQuarterList__fda52c552f604ee68bba.xml,3488835ea71f9b18458ef5ef5da3ca82acf083a5c432d6007580252214d82767,409,ICES DATRAS web services,2026-08-16
 feasibility/cache/getSurveyYearQuarterList__ff14d26374b7d44079c8.xml,2032d9adbbead86a53ebaececc601698c897bb446a3d61672f39cd16e4395733,409,ICES DATRAS web services,2026-08-16
+data/raw/fishbase/v25.04/species.parquet,02bfae694deed266250e58ecebf4b10af595178944c431612e865cb37dc563e4,5272364,FishBase v25.04 (huggingface.co/datasets/cboettig/fishbase),2026-11-01
+data/raw/fishbase/v25.04/estimate.parquet,b4bafe0a816631df4228e92e191b10289bd955b398c5b32c6205bebedb2396bc,2647555,FishBase v25.04 (huggingface.co/datasets/cboettig/fishbase),2026-11-01
+data/raw/sealifebase/v25.04/species.parquet,edc9fc5c38950977173f8182fb5cdc69f94ed399573347d8ef91f61a287a380a,5855904,SeaLifeBase v25.04 (huggingface.co/datasets/cboettig/fishbase),2026-11-25

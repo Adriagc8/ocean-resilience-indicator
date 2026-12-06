@@ -33,3 +33,14 @@ def test_leave_one_out_mean_excludes_own_haul():
     out = leave_one_out_mean(x, np.array([0, 0, 0, 1]))
     assert np.allclose(out[:3], [4.0, 3.5, 1.5])
     assert np.isnan(out[3])               # single-haul station
+
+
+def test_e6_taxa_partition():
+    from explore.controls import SWARMING, benthic_invertebrates, pelagic_fish
+    from explore.data import SCHOOLING, demersal_species
+
+    inv, pel, dem = benthic_invertebrates(), pelagic_fish(), demersal_species()
+    assert not set(inv.name) & SWARMING                   # swarming crab out of the bottom-living set
+    assert SCHOOLING <= set(pel.name)                     # schooling fish counted as water-column
+    assert not set(pel.aphia) & set(dem.aphia)            # water-column and demersal fish disjoint
+    assert not inv.DemersPelag.str.startswith("pelagic").any()

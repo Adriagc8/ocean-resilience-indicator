@@ -118,11 +118,12 @@ rq6-report:
 	$(PY) -m models.robustness
 	$(PY) -m ori.robustness
 
-# --- Exploratory analyses E1-E5 (PREREGISTRATION, 2026-11-25; after RQ6)
+# --- Exploratory analyses E1-E7 (PREREGISTRATION, 2026-11-25; after RQ6)
 explore: explore-cv
 	$(PY) -m explore.panel
 	$(PY) -m explore.station_cv --jobs $(JOBS)
 	$(PY) -m explore.station_ori
+	$(PY) -m explore.controls
 	$(PY) -m explore.report
 
 explore-cv:
