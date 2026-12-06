@@ -73,7 +73,10 @@ make verify-quick    # ~1 min, one seed
 - the model comparison under each validation scheme;
 - a live refit of any cross-validation model, checked against its stored predictions;
 - the SHAP and ALE explanation of a chosen haul;
-- the ORI map and its external validation, recomputed as you move the weights of condition, resistance and recovery.
+- the ORI map and its external validation, recomputed as you move the weights of condition, resistance and recovery;
+- each ORI component validated on its own (C28), and the resistance proxy against its common-window version (E9, exploratory).
+
+It needs the outputs of `make p1 p2 p3 p4 p5 explore`.
 
 ```bash
 .venv/bin/pip install -r requirements-demo.txt
