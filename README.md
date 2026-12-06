@@ -31,7 +31,7 @@ Python 3.12 (tested with 3.12.8). On macOS, LightGBM needs OpenMP (`brew install
 ```bash
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest        # 67 tests
+make test                         # 67 tests
 ```
 
 Credentials, needed only to download the raw data in P1: copy `.env.example` to `.env` and fill in
@@ -58,6 +58,27 @@ Raw and intermediate data are not stored in the repository (about 1.3 GB). The p
 Cross-validation results are cached per task in `data/results/` and skipped on a rerun.
 - The full model comparison (P3, including NNDM) and the sensitivity runs take several hours on 8–9 cores.
 - The other phases take minutes.
+
+## Verifying and exploring the results
+
+```bash
+make verify          # ~5 min on 8 cores
+make verify-quick    # ~1 min, one seed
+```
+
+`make verify` checks the hashes of the frozen pre-registration and of the frozen dataset. It then recomputes from scratch one headline result: LightGBM on the full feature set under spatial block cross-validation, with the pre-registered nested tuning (25 tasks, 50 configurations each). Nothing is read from or written to the P3 cache. The run must reproduce Table 4.1 of the thesis (RMSE 1.106, R² 0.05), and, if the P3 cache is present, every stored prediction exactly.
+
+`notebooks/demo.ipynb` is an interactive tour of the results:
+- the dataset;
+- the model comparison under each validation scheme;
+- a live refit of any cross-validation model, checked against its stored predictions;
+- the SHAP and ALE explanation of a chosen haul;
+- the ORI map and its external validation, recomputed as you move the weights of condition, resistance and recovery.
+
+```bash
+.venv/bin/pip install -r requirements-demo.txt
+make demo
+```
 
 Integrity checks:
 
