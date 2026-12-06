@@ -1,4 +1,4 @@
-"""Report of the exploratory analyses E1-E8 (PREREGISTRATION, 2026-11-25).
+"""Report of the exploratory analyses E1-E9 (PREREGISTRATION, 2026-11-25).
 
 Collects E1 and E2 (models.cv results), E3 (explore.panel), E4
 (explore.station_cv), E5 (explore.station_ori), E6-E7 (explore.controls) and
@@ -145,6 +145,33 @@ def e8_section() -> list[str]:
     return L
 
 
+def e9_section() -> list[str]:
+    import json
+
+    s = json.loads((REP / "E9_summary.json").read_text())
+    pos = pd.read_csv(REP / "E9_resistance.csv")
+    ind = pd.read_csv(REP / "E9_indicators.csv")
+    names = {"S": "S (C16, own pressure)", "S_a_p25_75": "S-a, P25–P75", "S_a_p10_90": "S-a, P10–P90"}
+    L = ["## E9 — resistance from a common pressure window (descriptive)", "",
+         f"{s['hauls']} in-AOA hauls; pressures {', '.join(s['pressures'])}. ICE slope of each of the five "
+         "LightGBM A4 models over a common pressure window, other features at the haul's values.", "",
+         "| | S (C16) | S-a P25–P75 | S-a P10–P90 |", "|---|---|---|---|",
+         f"| Between-haul SD | {s['sd_S']:.3f} | {s['sd_S_a']:.3f} | – |",
+         f"| Out-of-fold R² on the two pressure values | {s['oof_r2_S']:.2f} | {s['oof_r2_S_a']:.2f} | "
+         f"{s['oof_r2_S_a_p10_90']:.2f} |", "",
+         f"ρ(S, S-a) = {s['rho_S_S_a']:.2f}; ρ between the two windows = {s['rho_windows']:.2f}. "
+         "Mean by quintile of trawler hours: S " + " / ".join(f"{x:.2f}" for x in s["mean_by_trawl_quintile"]["S"])
+         + "; S-a " + " / ".join(f"{x:.2f}" for x in s["mean_by_trawl_quintile"]["S_a_p25_75"]) + ".", "",
+         "| Window | Pressure | share of slopes > 0 | mean slope | SD |", "|---|---|---|---|---|"]
+    for _, r in pos.iterrows():
+        L.append(f"| {r.window} | {r.pressure} | {r.share_positive:.2f} | {r['mean']:+.4f} | {r.sd:.4f} |")
+    L += ["", "| Resistance | Indicator | ρ | ρ EVHOE | ρ SP-NORTH |", "|---|---|---|---|---|"]
+    for _, r in ind.iterrows():
+        L.append(f"| {names[r.component]} | {r.indicator} | {r.rho:+.3f} | {r['rho_EVHOE']:+.3f} | "
+                 f"{r['rho_SP-NORTH']:+.3f} |")
+    return L + [""]
+
+
 def main() -> None:
     REP.mkdir(parents=True, exist_ok=True)
     e1t = pd.concat([e1(t) for t in E4_TARGETS], ignore_index=True)
@@ -161,7 +188,7 @@ def main() -> None:
     base = {t: run_setting("base", t)[0] for t in ("log_fish_biomass_density",)}
 
     yn = lambda b: "✓" if b else "✗"
-    L = ["# Exploratory analyses E1–E8", "",
+    L = ["# Exploratory analyses E1–E9", "",
          "Registered in PREREGISTRATION.md (2026-11-25) before running. **Exploratory: the verdicts of H1–H6 are "
          "unchanged.** Spatial block CV and the §6 rule as in P3 unless stated.", "",
          "## Litter family (14 tests, one Holm correction)", "",
@@ -219,6 +246,7 @@ def main() -> None:
           + f" ({int(rt.stations.iloc[0])} stations).", ""]
     L += e6_section()
     L += e8_section()
+    L += e9_section()
     (REP / "Exploratory.md").write_text("\n".join(L) + "\n")
     print(fam[["analysis", "outcome", "test", "effect", "p", "p_holm", "verdict"]].round(4).to_string())
     print(f"-> {(REP / 'Exploratory.md').relative_to(ROOT)}")

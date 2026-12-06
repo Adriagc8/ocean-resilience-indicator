@@ -1,4 +1,4 @@
-# Exploratory analyses E1–E8
+# Exploratory analyses E1–E9
 
 Registered in PREREGISTRATION.md (2026-11-25) before running. **Exploratory: the verdicts of H1–H6 are unchanged.** Spatial block CV and the §6 rule as in P3 unless stated.
 
@@ -159,4 +159,34 @@ Weights: W1 C 0.33 / S 0.33 / R 0.33; W4 C 0.20 / S 0.18 / R 0.62; W5 C 0.50 / S
 - (v3) rank robustness: W1-W4 0.83, W1-W5 0.96, W4-W5 0.74 — met
 
 **Verdict: not adequate: v2 reliability.**
+
+## E9 — resistance from a common pressure window (descriptive)
+
+1905 in-AOA hauls; pressures log_nonplastic_density, log_trawl_h_3x3. ICE slope of each of the five LightGBM A4 models over a common pressure window, other features at the haul's values.
+
+| | S (C16) | S-a P25–P75 | S-a P10–P90 |
+|---|---|---|---|
+| Between-haul SD | 0.205 | 0.212 | – |
+| Out-of-fold R² on the two pressure values | 0.61 | -0.01 | -0.02 |
+
+ρ(S, S-a) = 0.46; ρ between the two windows = 0.71. Mean by quintile of trawler hours: S 0.69 / 0.56 / 0.79 / 0.82 / 0.84; S-a 0.63 / 0.61 / 0.65 / 0.70 / 0.73.
+
+| Window | Pressure | share of slopes > 0 | mean slope | SD |
+|---|---|---|---|---|
+| p10_90 | log_nonplastic_density | 0.24 | -0.0091 | 0.0147 |
+| p10_90 | log_trawl_h_3x3 | 0.07 | -0.0566 | 0.0506 |
+| p25_75 | log_nonplastic_density | 0.20 | -0.0071 | 0.0137 |
+| p25_75 | log_trawl_h_3x3 | 0.34 | -0.0174 | 0.0627 |
+
+| Resistance | Indicator | ρ | ρ EVHOE | ρ SP-NORTH |
+|---|---|---|---|---|
+| S (C16, own pressure) | Large fish indicator | -0.169 | -0.100 | -0.188 |
+| S (C16, own pressure) | Mean length | -0.076 | -0.090 | -0.081 |
+| S (C16, own pressure) | Mean maximum length | -0.060 | +0.019 | -0.165 |
+| S-a, P25–P75 | Large fish indicator | +0.029 | +0.103 | -0.076 |
+| S-a, P25–P75 | Mean length | -0.037 | -0.013 | -0.063 |
+| S-a, P25–P75 | Mean maximum length | +0.105 | +0.195 | -0.016 |
+| S-a, P10–P90 | Large fish indicator | +0.048 | +0.112 | -0.095 |
+| S-a, P10–P90 | Mean length | +0.053 | +0.115 | -0.020 |
+| S-a, P10–P90 | Mean maximum length | +0.094 | +0.163 | -0.017 |
 

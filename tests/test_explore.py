@@ -69,3 +69,22 @@ def test_e8_scale_uses_given_bounds():
     x = pd.Series([0.0, 5.0, 10.0, 20.0])
     assert np.allclose(scale(x, (0.0, 10.0)), [0.01, 0.5, 1.0, 1.0])
     assert np.allclose(scale(x, (0.0, 10.0), reverse=True), [1.0, 0.5, 0.01, 0.01])
+
+
+def test_e9_ice_slope_and_scaling():
+    from explore.resistance import ice_slope, s_a
+
+    class Lin:
+        def predict(self, X):
+            return 2.0 * X[:, 0] - 3.0 * X[:, 1]
+
+    X = np.random.default_rng(0).normal(size=(5, 2))
+    assert np.allclose(ice_slope(Lin(), X, 0, 1.0, 3.0), 2.0)
+    assert np.allclose(ice_slope(Lin(), X, 1, 0.0, 1.0), -3.0)
+    keys = [f"h{i}" for i in range(40)]
+    sl = pd.DataFrame({"_key": keys * 2, "seed": 0, "window": "p25_75",
+                       "pressure": ["a"] * 40 + ["b"] * 40,
+                       "slope": np.r_[np.linspace(-1, 0, 40), np.zeros(40)]})
+    s = s_a(sl, "p25_75")
+    assert s.between(0.01, 1.0).all()
+    assert s["h39"] > s["h0"]          # smaller |slope| -> more resistant
