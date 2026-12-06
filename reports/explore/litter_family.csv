@@ -1,0 +1,15 @@
+analysis,outcome,test,effect,p,predictive,lo,hi,p_holm,verdict
+E1,log_fish_biomass_density,A1S vs A1 (station exposure),-0.00014140164351098667,0.7111607789993286,True,,,1.0,not detected
+E1,log_demersal_biomass_density,A1S vs A1 (station exposure),0.0023297284780918535,0.49078595638275146,True,,,1.0,not detected
+E2,log_demersal_biomass_density,H3: A2 vs A1,0.01132309213300324,0.0037809014320373535,True,,,0.049151718616485596,"significant, below relevance"
+E2,shannon_demersal,H3: A2 vs A1,0.00046343527032895816,0.8948604464530945,True,,,1.0,not detected
+E3,log_fish_biomass_density,within-station log_plastic_density,0.013396190864596164,0.6723470022589866,False,-0.048685261119299855,0.07547764284849218,1.0,not detected
+E3,log_fish_biomass_density,within-station log_nonplastic_density,-0.03892667078825829,0.09871843710644104,False,-0.0851352203050601,0.007281878728543516,1.0,not detected
+E3,log_demersal_biomass_density,within-station log_plastic_density,0.08402294778607194,0.0012106978577888776,False,0.03313782557531112,0.13490806999683277,0.016949770009044286,detected
+E3,log_demersal_biomass_density,within-station log_nonplastic_density,0.02632553157842927,0.13847243434403186,False,-0.008501987448643444,0.06115305060550198,1.0,not detected
+E3,shannon,within-station log_plastic_density,0.0033601689565353737,0.9012423178194786,False,-0.04971176529184629,0.05643210320491704,1.0,not detected
+E3,shannon,within-station log_nonplastic_density,0.031037876789085116,0.2457513998263423,False,-0.021371451572717068,0.0834472051508873,1.0,not detected
+E3,shannon_demersal,within-station log_plastic_density,-0.01719743651497031,0.5069352931220743,False,-0.06798929665204013,0.03359442362209952,1.0,not detected
+E3,shannon_demersal,within-station log_nonplastic_density,-0.0015344078032961828,0.9421443363294686,False,-0.04297271041184099,0.03990389480524863,1.0,not detected
+E4,log_fish_biomass_density,station-scale H3: A2 vs A1,-0.009361450592658945,0.08513903617858887,True,,,1.0,not detected
+E4,log_demersal_biomass_density,station-scale H3: A2 vs A1,0.0155046720198866,0.09573346376419067,True,,,1.0,not detected

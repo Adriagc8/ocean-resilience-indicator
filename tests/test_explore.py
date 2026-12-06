@@ -1,0 +1,35 @@
+"""Exploratory analyses: station assignment and station-level exposure."""
+
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from explore.data import leave_one_out_mean, stations
+
+
+def test_stations_join_within_radius_only():
+    # ~1.1 km and ~5.5 km north of the first haul (0.01 and 0.05 deg latitude)
+    d = pd.DataFrame({"lat": [44.00, 44.01, 44.05, 44.00], "lon": [-5.0, -5.0, -5.0, -5.0],
+                      "survey": ["S", "S", "S", "T"], "year": [2012, 2013, 2014, 2013],
+                      "_key": ["a", "b", "c", "d"]})
+    st = stations(d)
+    assert st[0] == st[1]                 # same station across years
+    assert st[2] != st[0]                 # too far
+    assert st[3] != st[0]                 # other survey never shares a station
+
+
+def test_station_centre_is_the_first_haul_not_a_chain():
+    # hauls 2.2 km apart in a line: each is within 3 km of its neighbour,
+    # but the third is 4.4 km from the station centre
+    d = pd.DataFrame({"lat": [44.00, 44.02, 44.04], "lon": [-5.0] * 3, "survey": "S",
+                      "year": [2012, 2013, 2014], "_key": ["a", "b", "c"]})
+    st = stations(d)
+    assert st[0] == st[1] and st[2] != st[0]
+
+
+def test_leave_one_out_mean_excludes_own_haul():
+    x = pd.Series([1.0, 2.0, 6.0, 5.0])
+    out = leave_one_out_mean(x, np.array([0, 0, 0, 1]))
+    assert np.allclose(out[:3], [4.0, 3.5, 1.5])
+    assert np.isnan(out[3])               # single-haul station

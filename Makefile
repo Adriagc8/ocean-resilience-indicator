@@ -1,4 +1,4 @@
-.PHONY: test smoke p1 points cmems gfw emodnet coast manifest p2 features catch taxa litter targets env effort blocks p3 folds nndm cv evaluate p4 explain explain-report p5 size sensitivity ori ori-report rq6 rq6-cv rq6-report
+.PHONY: test smoke p1 points cmems gfw emodnet coast manifest p2 features catch taxa litter targets env effort blocks p3 folds nndm cv evaluate p4 explain explain-report p5 size sensitivity ori ori-report rq6 rq6-cv rq6-report explore explore-cv
 
 PY = PYTHONPATH=src .venv/bin/python -W ignore
 
@@ -118,3 +118,15 @@ rq6-report:
 	$(PY) -m models.robustness
 	$(PY) -m ori.robustness
 
+# --- Exploratory analyses E1-E5 (PREREGISTRATION, 2026-11-25; after RQ6)
+explore: explore-cv
+	$(PY) -m explore.panel
+	$(PY) -m explore.station_cv --jobs $(JOBS)
+	$(PY) -m explore.station_ori
+	$(PY) -m explore.report
+
+explore-cv:
+	$(PY) -m models.cv --target log_fish_biomass_density --schemes spatial --models lgbm --variants A1S --jobs $(JOBS)
+	$(PY) -m models.cv --target log_demersal_biomass_density --schemes spatial --models lgbm --variants A1S --jobs $(JOBS)
+	$(PY) -m models.cv --target log_demersal_biomass_density --schemes spatial --models rf lgbm mean --jobs $(JOBS)
+	$(PY) -m models.cv --target shannon_demersal --schemes spatial --models rf lgbm mean --jobs $(JOBS)
