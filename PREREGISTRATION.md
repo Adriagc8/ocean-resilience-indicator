@@ -247,3 +247,31 @@ Limitation stated in advance: E6a cannot separate catchability from co-accumulat
 - Models: the E3 within model for demersal fish biomass and for bottom-living invertebrates, fitted with and without the two gear variables (standardised) as extra regressors.
 - Reported: the plastic coefficient in both fits. A drop towards zero when gear is added points to catchability. No test.
 
+### 2026-11-25 — Exploratory analyses E6c and E7 (written before running them)
+
+E6a did not support a shared-sampling explanation of the positive plastic coefficient on demersal fish biomass: the plastic coefficient on bottom-living invertebrates was +0.003, with 95% CI [−0.042, +0.048]. E6b found the plastic coefficient unchanged when gear geometry was added. Two further checks follow. Both are exploratory, and the verdicts of H1–H6 are unchanged.
+
+**E6c. Negative controls per survey.**
+- *Why*: the surveys record invertebrates differently. Crustaceans appear in 1,020 of 1,150 SP-NORTH hauls but only 514 of 1,179 EVHOE hauls, so EVHOE's bottom-living invertebrate biomass is mostly cephalopods.
+- *Sample*: the E3 panel split by survey (EVHOE 1,073 hauls in 203 stations; SP-NORTH 806 hauls in 127 stations).
+- *Model*: the E3 within model fitted separately in each survey; the survey × year fixed effects become year fixed effects.
+- *Outcomes*:
+  - demersal fish biomass, the reference;
+  - bottom-living invertebrates (E6), tested;
+  - water-column fish (E6), descriptive.
+- *Family*: two tests, the plastic coefficient on bottom-living invertebrates in each survey, Holm-corrected within E6c.
+- *Rule*:
+  - The rule applies in a survey only if the plastic coefficient on demersal fish there is positive with unadjusted p < 0.05; otherwise the survey is *not applicable* (no association to explain).
+  - Where it applies, the E6a rule is used, with that survey's demersal-fish coefficient as the threshold in place of +0.084.
+
+**E7. Fishing-related and other plastic.**
+- *Question*: is the positive plastic coefficient carried by lost fishing gear? That would happen if years with more fish draw more fishing to a station and leave more gear behind. The model already controls for fishing effort (A3), but Global Fishing Watch only sees vessels with AIS.
+- *Split*: plastic items are divided into fishing-related plastic (C-TS-REV A5, A6, A8, A16; as `fishing_plastic_items` in P2) and other plastic (`plastic_items − fishing_plastic_items`). Each is expressed as log1p(items per km² of wing-swept area).
+- *Model*: the E3 within model for demersal fish biomass, with `log_plastic_density` replaced by `log_fishing_plastic_density` and `log_other_plastic_density`. Non-plastic litter, A3 and A1 are kept.
+- *Family*: two tests (fishing-related and other plastic), Holm-corrected within E7. Also reported: a cluster-robust Wald test of the difference (fishing-related − other).
+- *Rule for the lost-gear explanation*:
+  - *supported*: fishing-related coefficient > 0 with Holm p < 0.05, and difference > 0 with p < 0.05;
+  - *not supported*: fishing-related Holm p ≥ 0.05 while other plastic is positive with Holm p < 0.05; or fishing-related coefficient < 0 with Holm p < 0.05;
+  - *inconclusive*: otherwise.
+- *Also reported, descriptively*: the within-station correlation of the two plastic terms, after station and survey × year fixed effects.
+
