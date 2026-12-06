@@ -1,4 +1,4 @@
-.PHONY: test smoke p1 points cmems gfw emodnet coast manifest p2 features catch taxa litter targets env effort blocks p3 folds nndm cv evaluate p4 explain explain-report
+.PHONY: test smoke p1 points cmems gfw emodnet coast manifest p2 features catch taxa litter targets env effort blocks p3 folds nndm cv evaluate p4 explain explain-report p5 size sensitivity ori ori-report
 
 PY = PYTHONPATH=src .venv/bin/python -W ignore
 
@@ -89,4 +89,19 @@ explain:
 explain-report:
 	$(PY) -m explain.evaluate --target log_fish_biomass_density
 	$(PY) -m explain.evaluate --target shannon
+
+# --- P5: Ocean Resilience Indicator (needs P4)
+p5: size sensitivity ori ori-report
+
+size:
+	$(PY) -m features.size
+
+sensitivity:
+	$(PY) -m ori.sensitivity --jobs $(JOBS)
+
+ori:
+	$(PY) -m ori.build
+
+ori-report:
+	$(PY) -m ori.validate
 
