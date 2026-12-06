@@ -320,3 +320,19 @@ E8 builds that variant (ORI-op) and checks it. It is exploratory. The registered
 - The demersal target and the station scale were chosen from E2 and E4 on predictability, not on the size indicators.
 - The weighting, W5, was chosen after E5 had shown it tracks the same size indicators best. For the weighting, (v1) is therefore not an independent test.
 - There is no temporal or external hold-out.
+
+### 2026-12-06 — Clarification C28: component validation (§8), written before running it
+
+§8 states that "C, S and R are validated separately against the external indicators, not only the combined score". The P5 code validated only the combined ORI, so this check was never run. C28 fixes how it is run, by reference to C9, and adds no new decision rule.
+
+**Disclosure.** During an external review of the work on 2026-12-06, before this entry was written, the following were computed informally and seen:
+- by the author's assistant (Claude, session that built the pipeline): Spearman ρ of C, S and R with LFI, mean length and MML on the in-AOA hauls, overall and per survey (C positive with all three in both surveys; S and R near zero or negative); the out-of-fold R² of S on the two admitted pressures (random forest 0.59; S_ale 0.57) and the mean S by quintile of trawler hours;
+- by a second reviewing assistant: the same R² with gradient boosting (0.52 for S, 0.59 for S_ale) and the median S by quintile of trawler hours.
+Only the numbers of the registered run below are reported as the result of C28.
+
+**C28. Component validation.**
+- Components: C, S (primary SHAP-gradient route, C16) and R (C17) of `ori_v1.parquet`, unchanged.
+- Hauls: the primary set inside the area of applicability (C20), with the indicator present.
+- Indicators, statistic and criteria: those of C9 — LFI, mean length and mean maximum length; Spearman ρ at haul level; (a) positive with Holm-corrected p < 0.05, (b) positive in each survey separately. The Holm correction is applied over all nine component × indicator tests.
+- Reported for each component: ρ, Holm p, ρ per survey, and the number of indicators meeting (a) and (b). A component is reported as "validated against the external indicators" if (a) and (b) hold for at least two of the three indicators, the count C9 uses for H6.
+- No comparison between components or with the ORI is tested. The verdicts of H1–H6 are unchanged.
