@@ -1,0 +1,10 @@
+| Source | Version/date | Licence | Attribution text required | DOI/URL | Downloaded |
+|---|---|---|---|---|---|
+| ICES DATRAS (SP-NORTH, EVHOE: HH, HL, litter) | web services, cached 2026-08 | ICES Data Policy (public products CC BY 4.0) | mandatory citation of DATRAS and the survey | https://datras.ices.dk | 2026-08 (feasibility/cache) |
+| Copernicus Marine IBI PHY reanalysis | IBI_MULTIYEAR_PHY_005_002, dataset version 202511, monthly, 0.027 deg | Copernicus Marine licence (free; attribution) | "E.U. Copernicus Marine Service Information" + product DOI | https://doi.org/10.48670/moi-00029 | 2026-10-25 |
+| Copernicus Marine IBI BGC reanalysis | IBI_MULTIYEAR_BGC_005_003, dataset version 202511, monthly, 0.027 deg | Copernicus Marine licence (free; attribution) | "E.U. Copernicus Marine Service Information" + product DOI | https://doi.org/10.48670/moi-00028 | 2026-10-25 |
+| Global Fishing Watch apparent fishing effort | 4Wings v3 report, public-global-fishing-effort v5.0, 0.1 deg monthly by gear, 2012-2022 | CC BY-NC 4.0 | "Global Fishing Watch" + Kroodsma et al. 2018 (Science); non-commercial only | https://globalfishingwatch.org/our-apis/ | 2026-10-25 |
+| EMODnet Bathymetry | DTM 2022 (WCS coverage emodnet__mean_2022), 1/16 arcmin | CC BY 4.0 | "EMODnet Bathymetry Consortium (2022): EMODnet Digital Bathymetry (DTM 2022)" | https://doi.org/10.12770/ff3aff8a-cff1-44a3-a2c8-1910bf109f85 | 2026-10-25 |
+| Natural Earth | 10m coastline, rivers + lake centerlines, rivers Europe supplement (v5) | Public domain | none required ("Made with Natural Earth" appreciated) | https://www.naturalearthdata.com | 2026-10-25 |
+| WoRMS (World Register of Marine Species) | REST AphiaRecordsByAphiaIDs, 357 taxa | CC BY 4.0 | "WoRMS Editorial Board (2026). World Register of Marine Species. https://www.marinespecies.org, doi:10.14284/170" + access date | https://doi.org/10.14284/170 | 2026-10-25 |
+| ICES vocabulary | Code types C-TS-REV and PARAM | ICES Data Policy | cite ICES vocabulary server | https://vocab.ices.dk | 2026-10-25 |
