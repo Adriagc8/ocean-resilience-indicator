@@ -216,3 +216,34 @@ Run: spatial block CV, random forest, LightGBM and global mean, feature sets A0�
 
 **Multiplicity.** The *litter family* holds every test of whether litter adds information or is associated with the community: E1 (2 tests), E2 H3 (2), E3 litter coefficients (8) and E4 H3 analogue (2). All 14 are Holm-corrected together. Predictive tests keep the §6 rule (Holm p < 0.05 and > 10% RMSE gain) and are also reported as "significant but below the relevance threshold" when only the first part holds. A regression coefficient is "detected" if its Holm p < 0.05. Every other comparison is Holm-corrected within its P3 family.
 
+### 2026-11-25 — Exploratory analysis E6: negative controls for the plastic association (written before running it)
+
+E3 gave a positive within-station coefficient of plastic litter on demersal fish biomass (+0.084 SD per SD, unadjusted p = 0.001; its Holm verdict in the litter family is pending E1, E2 and E4). A harmful effect of plastic predicts the opposite sign. Two non-ecological explanations predict a positive one:
+- *catchability*: a haul with better bottom contact or a wider effective opening catches more of both the litter lying on the seabed and the animals living on it;
+- *co-accumulation*: the currents that bring litter to a site in a given year also concentrate animals there.
+
+E6 checks these explanations with outcomes that share the sampling path. Like E1–E5 it is exploratory, and the verdicts of H1–H6 are unchanged.
+
+**Taxa.**
+- *Bottom-living invertebrates*: species-level invertebrates of the catch table (crustaceans, cephalopods, other invertebrates), matched by name to SeaLifeBase v25.04 `species` (same release and mirror as FishBase), with `DemersPelag` in {benthic, sessile, demersal, bathydemersal, reef-associated}. *Polybius henslowii* is excluded: SeaLifeBase classes it as benthic, but it forms pelagic swarms (same reasoning as the schooling-fish exclusion of E2). Unmatched taxa are excluded.
+- *Water-column fish*: species-level fish with a FishBase `DemersPelag` that are not demersal under E2 (the pelagic classes, plus *Capros aper* and *Clupea harengus*).
+
+**Outcomes.** `log_benthic_invertebrate_density` = log1p(kg per km² of swept area of bottom-living invertebrates); `log_pelagic_fish_density` = log1p(kg per km² of water-column fish).
+
+**E6a. Negative-control outcomes.** The E3 within-station model (same sample, regressors, fixed effects and standard errors) on the two outcomes. The E6 family holds four tests: the plastic and non-plastic coefficients on both outcomes, Holm-corrected within E6. It is kept separate from the litter family because it diagnoses the sampling mechanism; it does not test whether litter affects the community.
+
+Decision rule for the shared-sampling explanation, from the plastic coefficient on bottom-living invertebrates:
+- *supported*: Holm p < 0.05 and coefficient > 0;
+- *not supported*: Holm p ≥ 0.05 and upper 95% bound below +0.084 (the E3 coefficient for demersal fish), or Holm p < 0.05 and coefficient < 0;
+- *inconclusive*: otherwise.
+
+The water-column fish outcome is the contrast: a bottom-contact mechanism predicts a smaller plastic coefficient for it than for bottom-living invertebrates. It is reported with its confidence interval, without a separate rule.
+
+Limitation stated in advance: E6a cannot separate catchability from co-accumulation, since both predict a positive coefficient for bottom-living invertebrates.
+
+**E6b. Gear geometry (descriptive).**
+- Data: vertical net opening (`Netopening`) and door spread (`DoorSpread`) from the DATRAS HH records of the cached snapshot, with values ≤ 0 or missing set to NaN. Wing spread already enters the swept area.
+- Sample: E3 panel hauls with both values.
+- Models: the E3 within model for demersal fish biomass and for bottom-living invertebrates, fitted with and without the two gear variables (standardised) as extra regressors.
+- Reported: the plastic coefficient in both fits. A drop towards zero when gear is added points to catchability. No test.
+
