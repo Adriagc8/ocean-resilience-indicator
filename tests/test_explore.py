@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
+import pytest
 
 from explore.data import leave_one_out_mean, stations
 
@@ -35,6 +38,10 @@ def test_leave_one_out_mean_excludes_own_haul():
     assert np.isnan(out[3])               # single-haul station
 
 
+INTERIM = Path(__file__).resolve().parents[1] / "data" / "interim" / "taxa.csv"
+
+
+@pytest.mark.skipif(not INTERIM.exists(), reason="needs data/interim from P1-P2")
 def test_e6_taxa_partition():
     from explore.controls import SWARMING, benthic_invertebrates, pelagic_fish
     from explore.data import SCHOOLING, demersal_species
