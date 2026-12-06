@@ -176,3 +176,43 @@ Written after the P5 core results (`reports/P5_summary.md`) and before any sensi
 
 **C27. Data subsets at the ORI level.** H6 is recomputed on the primary-set hauls without DataType C and without depth mismatch, with components and weights unchanged.
 
+### 2026-11-25 — Exploratory analyses E1–E5 (written before running them)
+
+Written after all pre-registered analyses (H1–H6, RQ6) were complete. **The verdicts of H1–H6 are final and are not revised by anything below.** E1–E5 ask why H1–H3 and H6 failed. They are reported separately as exploratory, hypothesis-generating results. They were motivated by three descriptive diagnostics, computed before this entry, that involve no relation between litter and any biological response:
+
+1. The surveys revisit fixed stations: 1,870 of 1,993 primary-set hauls have another haul within 2 km in a different year.
+2. One haul measures litter exposure poorly. The median haul has 3 plastic items. Only 33% of the variance of `log_plastic_density` lies between stations; between hauls under 10 km apart in different years, ρ = 0.14. Measurement error of this size attenuates any association towards zero.
+3. About 65% of fish biomass comes from schooling species (*Capros aper*, *Micromesistius poutassou*, *Trachurus trachurus*, *Engraulis encrasicolus*, *Scomber scombrus*). A bottom trawl samples them by chance encounter, and they have little contact with the seafloor.
+
+**E0. Stations.** Within each survey, hauls are taken in order of year and then `_key`. Each joins the nearest existing station whose centre (its first haul) is within 3 km; otherwise it founds a new station.
+
+**E1. Station-level litter exposure.** `plastic_station` and `nonplastic_station` are the mean `log_plastic_density` and `log_nonplastic_density` of the station's other hauls (leave-own-haul-out); hauls in single-haul stations get NaN. Test: feature set A1S = A1 + both station exposures, against A1. LightGBM, spatial block CV (P3 folds, tuning and §6 rule), on the primary target and on the demersal biomass target of E2.
+
+**E2. Demersal-community targets.** Demersal species are species-level fish taxa with FishBase `DemersPelag` in {demersal, bathydemersal, benthopelagic, reef-associated}, excluding *Capros aper* and *Clupea harengus*: both are schooling species fished as pelagic stocks, although FishBase classes them as demersal and benthopelagic. Targets:
+- `log_demersal_biomass_density` = log1p(demersal fish kg per km² of swept area);
+- `shannon_demersal` = ln of the observed Hill q1 over demersal species (NaN if the haul has no demersal fish).
+
+Run: spatial block CV, random forest, LightGBM and global mean, feature sets A0–A4 and P. Tests: H1, H3 and the gate as in C23.
+
+**E3. Within-station panel.** Sample: stations with hauls in at least two years.
+- Outcomes: `log_fish_biomass_density`, `log_demersal_biomass_density`, `shannon`, `shannon_demersal`.
+- Model: OLS with station fixed effects and survey × year fixed effects.
+- Regressors: `log_plastic_density`, `log_nonplastic_density`, the A3 features and the A1 features, all standardised over the sample.
+- Standard errors: cluster-robust by station.
+- Tested coefficients: plastic and non-plastic litter on each outcome. Effects are reported in SD of the outcome per SD of the regressor.
+- Also reported, descriptively: a between-station regression of station means on the same regressors plus log depth and survey, with standard errors clustered by 150 km block.
+
+**E4. Station-scale prediction.** Stations with at least 3 hauls. Each station's target and features are the means over its hauls; year is dropped and survey kept. Spatial block CV on the station centroids: 150 km blocks, K = 5, seeds 0–4, 3-fold inner spatial tuning. Models: global mean, ridge, random forest, LightGBM. Feature sets A0–A4 and P. Targets: primary and demersal biomass. Tests, with the P3 families and §6 rule:
+- H1 analogue;
+- H2 analogue (ensembles vs ridge);
+- H3 analogue (A2 vs A1, LightGBM);
+- gate (ensembles vs the mean).
+
+**E5. Station-level ORI.**
+- Sample: stations with at least 3 hauls inside the AOA.
+- Station ORI = median of the haul ORIs (W1–W5). Size indicators are station means.
+- Reported: H6 criteria (a)–(c) at station level (2,000-bootstrap over stations), and rank robustness (min pairwise ρ of W1–W5).
+- Test–retest reliability: Spearman ρ between station ORIs from even and odd years, for stations with hauls in both.
+
+**Multiplicity.** The *litter family* holds every test of whether litter adds information or is associated with the community: E1 (2 tests), E2 H3 (2), E3 litter coefficients (8) and E4 H3 analogue (2). All 14 are Holm-corrected together. Predictive tests keep the §6 rule (Holm p < 0.05 and > 10% RMSE gain) and are also reported as "significant but below the relevance threshold" when only the first part holds. A regression coefficient is "detected" if its Holm p < 0.05. Every other comparison is Holm-corrected within its P3 family.
+
