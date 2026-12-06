@@ -140,3 +140,25 @@ Written after the P3 results (`reports/P3_summary.md`) and before any P4 or P5 c
 
 **C13. Monte Carlo uncertainty:** 1,000 draws, each taking S and W4 from a random fold × seed model and resampling the hauls of every cell-year with replacement; 90% intervals reported for every mapped value.
 
+### 2026-11-01 (later) — Clarifications for P5
+
+Written after P4 (`reports/P4_summary.md`) and before computing any ORI component, size indicator correlation or map. P4 results that these depend on: the stability gate passes for biomass and fails for Shannon; the admitted pressures for biomass are non-plastic litter and trawler hours.
+
+**C14. Polo et al. (2022).** The full text places the abrupt community shift at 2010 (STARS) / 2012 (TGAM threshold), with 2011–2018 grouped as one regime. The SP-NORTH overlap (2012–2018) therefore contains no transition, so under C9 the regime test is not testable; their description of the post-shift regime (lower resilience, directional change) is compared descriptively only. The 2013 change of survey vessel and footrope they report applies to SP-NORTH and is covered by the year covariate.
+
+**C15. Scaling.** Every component and sub-component is scaled to (0, 1] as clip((x − P5) / (P95 − P5), 0.01, 1), with P5 and P95 over the primary set 2012–2022 (reversed where higher x means lower resilience).
+
+**C16. S, local sensitivity.** Primary route: local SHAP gradient, i.e. the central finite difference of the interventional SHAP value of pressure p with step ±0.25 SD of p, from the five spatial-CV LightGBM biomass models (one per seed) whose test fold contains the haul, averaged. Secondary route: slope of the ALE segment containing the haul's pressure value, same models. σ = |gradient|; S_p = 1 − scaled σ_p; S = mean over the admitted pressures (non-plastic litter, trawler hours). Hauls outside the area of applicability get no S and no ORI.
+
+**C17. R.** For bottom temperature and bottom oxygen: R_v = 1 − ½(α̃ + ṽ) from the scaled 60-month lag-1 autocorrelation (α) and SD (v); R = mean of the two.
+
+**C18. Weights.** W1: 1/3 each. W2: squared PC1 loadings of the three scaled components, normalised to sum 1. W3: CRITIC. W4: C7 from the biomass LightGBM A4 interventional SHAP shares (Shannon excluded by the P4 stability gate). W5: C8. The ORI used for H6 and the map is W4.
+
+**C19. Rank robustness.** Sites are 0.1° cells (cell centre = coordinates rounded to 0.1°), each ranked by its median ORI over all hauls 2012–2022. Robust if the Spearman ρ of every pair of W1–W5 rankings is ≥ 0.7.
+
+**C20. Area of applicability.** Dissimilarity index (Meyer and Pebesma 2021) on the A4 predictors, standardised and weighted by the biomass LightGBM mean |SHAP|. Each haul's DI is its distance to the nearest haul outside its seed-0 spatial fold, over the mean pairwise distance; threshold = Q3 + 1.5 × IQR of those DIs.
+
+**C21. Spatial resilience-loss proxy.** Per survey-year: Moran's I (8 nearest neighbours, row-standardised) and variance of the residuals of C after OLS on log depth; reported as a time series per survey, not part of the ORI. Sensitivity: 4 and 16 neighbours.
+
+**C22. Map.** Median haul ORI (W4) per 0.1° cell and year; multi-year map = median over years; every cell with at least one haul inside the AOA.
+
