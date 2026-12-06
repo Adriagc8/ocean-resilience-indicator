@@ -105,3 +105,38 @@ Primary vs extended set; with and without the DataType C hauls (D12); with and w
 ## Deviations
 
 None so far.
+
+---
+
+*Appended after the freeze. The text above this line is the frozen version: its first 9,635 bytes hash to SHA-256 `580c868671cf00f5cb3c9927bbdebebe64604ba7810cb1d4a3edacb1aa83242a` (`PREREGISTRATION.sha256`, git tag `p2-freeze`).*
+
+### 2026-11-01 — Clarifications for P4 and P5
+
+Written after the P3 results (`reports/P3_summary.md`) and before any P4 or P5 computation. Items that P3 results could have influenced say so. Guiding criterion for every open choice: an ORI that can be recomputed every year from the new survey, the reanalysis and AIS effort, i.e. usable operationally.
+
+**C1. P3 choices** (fixed before the full P3 run): random forest with 300 trees; year as a numeric covariate; H1, H3 and H4 judged on LightGBM; H3 "better" under the §6 rule; NNDM and temporal comparisons pair per-haul squared errors averaged over seeds.
+
+**C2. Scheme for the §8 baseline gate: NNDM**, with the spatial-block result reported alongside. In operation the ORI is recomputed each year at the surveyed stations with the model refitted on all data, so the relevant accuracy is prediction within the surveyed domain, which NNDM estimates (Milà et al. 2022); 150 km blocks measure extrapolation to unsampled regions, which the ORI does not do. *Chosen after P3 showed that the A4 ensembles pass under NNDM (+10.7%) and fail under spatial blocks (+5.3%); reported as a post-results choice.*
+
+**C3. Model behind S:** the A4 LightGBM models of the primary target and of Shannon diversity, because C combines biomass and diversity. Each is admitted only if it passes the gate on its own; S is the mean over admitted targets.
+
+**C4. Pressures and ecological direction.** Pressures are `log_plastic_density`, `log_nonplastic_density`, `log_trawl_h_3x3`, `log_fish_h_cell` (blocks A2, A3). Oceanographic variables are drivers, not pressures, and do not enter S. Expected direction for every pressure on both targets: negative. Check: ALE contrast between the 10th and 90th percentile of the pressure, on each of the 25 fold × seed LightGBM A4 models; plausible if negative in at least 20 of 25. A pressure that fails is excluded from S, not inverted.
+
+**C5. H5 and the stability gate.** Statistic: mean pairwise Spearman ρ between the 25 importance rankings (mean |SHAP| over the test hauls) of LightGBM A4, interventional TreeSHAP with 100 background hauls from the training fold; gate and H5 pass if ρ ≥ 0.7. Reported alongside: the 5th percentile of the pairwise ρ, path-dependent TreeSHAP, random forest and XGBoost, and the rank correlation with the GAM (whose exact interventional SHAP is its centred term contribution).
+
+**C6. H4 with both SHAP variants.** H4 is supported only if the fall in plastic importance from A2 to A3 has a bootstrap CI excluding 0 under both path-dependent and interventional TreeSHAP; otherwise it is reported as not robust to the SHAP variant.
+
+**C7. W4 (SHAP-derived weights).** Shares of interventional mean |SHAP| in the admitted A4 LightGBM models, averaged over folds, seeds and targets: w_S ∝ pressures (A2, A3); w_R ∝ oceanography and its variability (A1, and the four 60-month SD and autocorrelation features); w_C ∝ the rest (survey, year, A0, slope, distance to river mouth). If S is not admissible, w_S = 0 and the others are renormalised.
+
+**C8. W5 (expert-style):** w_C = 0.5, w_S = 0.25, w_R = 0.25, following the Ocean Health Index convention that present status weighs as much as the forward-looking terms together (Halpern et al. 2012).
+
+**C9. H6.** External indicators per haul, from the same surveys: large fish indicator (share of fish biomass from individuals ≥ 40 cm), mean fish length, and mean maximum length (species Lmax, FishBase). Length records above 1.1 × species Lmax are dropped and counted. The model-derived ORI is W4. H6 is supported if (a) the W4 ORI has a Spearman correlation with p < 0.05 (Holm over the three indicators) and positive sign with at least two indicators, (b) with the same sign in each survey separately, and (c) its |ρ| exceeds that of both W1 and W5 with a bootstrap CI of the difference excluding 0 for at least two indicators. The regime chronology of Polo et al. (2022) is used only if the 2012–2018 overlap with SP-NORTH contains a documented transition; otherwise it is reported as not testable.
+
+**C10. Recovery R:** computed per haul as in §8 from the 60-month lag-1 autocorrelation and SD of bottom temperature and of bottom oxygen, each variable separately, then averaged.
+
+**C11. Operational unit and map.** The ORI is computed per haul (§8) and mapped by aggregating hauls to 0.1° cells per year (median); multi-year maps use the median over years. Hauls outside the area of applicability (dissimilarity index of Meyer and Pebesma 2021, feature weights from SHAP importance, threshold from the cross-validated dissimilarity) are excluded from the map. No gridded ORI is produced away from hauls, because litter is observed only at hauls and condition is not predictable away from them (spatial-block R² ≤ 0.07). Recovery and fishing pressure, which exist as gridded data, may be shown as context layers.
+
+**C12. Sensitivity reruns (§9):** model reruns use spatial block CV only, with random forest, LightGBM and the global mean; ORI-level factors run on the full pipeline.
+
+**C13. Monte Carlo uncertainty:** 1,000 draws, each taking S and W4 from a random fold × seed model and resampling the hauls of every cell-year with replacement; 90% intervals reported for every mapped value.
+
