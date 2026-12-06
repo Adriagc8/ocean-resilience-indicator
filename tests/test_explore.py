@@ -44,3 +44,21 @@ def test_e6_taxa_partition():
     assert SCHOOLING <= set(pel.name)                     # schooling fish counted as water-column
     assert not set(pel.aphia) & set(dem.aphia)            # water-column and demersal fish disjoint
     assert not inv.DemersPelag.str.startswith("pelagic").any()
+
+
+def test_e8_fallback_without_s_renormalises_w5():
+    from explore.ori_op import weighted
+    from ori.build import W5
+
+    comp = pd.DataFrame({"C": [0.5, 0.8], "S": [np.nan, np.nan], "R": [0.4, 0.9]})
+    out = weighted(comp, dict(W5))
+    expect = np.exp(2 / 3 * np.log(comp.C) + 1 / 3 * np.log(comp.R))
+    assert np.allclose(out, expect)
+
+
+def test_e8_scale_uses_given_bounds():
+    from explore.ori_op import scale
+
+    x = pd.Series([0.0, 5.0, 10.0, 20.0])
+    assert np.allclose(scale(x, (0.0, 10.0)), [0.01, 0.5, 1.0, 1.0])
+    assert np.allclose(scale(x, (0.0, 10.0), reverse=True), [1.0, 0.5, 0.01, 0.01])
