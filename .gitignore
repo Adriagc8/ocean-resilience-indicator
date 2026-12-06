@@ -45,3 +45,4 @@ tutor_reviews/
 background/
 superseded_catalan/
 /0[0-9]_*.md
+notebooks/.ipynb_checkpoints/

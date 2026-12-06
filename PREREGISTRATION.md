@@ -336,3 +336,31 @@ Only the numbers of the registered run below are reported as the result of C28.
 - Indicators, statistic and criteria: those of C9 — LFI, mean length and mean maximum length; Spearman ρ at haul level; (a) positive with Holm-corrected p < 0.05, (b) positive in each survey separately. The Holm correction is applied over all nine component × indicator tests.
 - Reported for each component: ρ, Holm p, ρ per survey, and the number of indicators meeting (a) and (b). A component is reported as "validated against the external indicators" if (a) and (b) hold for at least two of the three indicators, the count C9 uses for H6.
 - No comparison between components or with the ORI is tested. The verdicts of H1–H6 are unchanged.
+
+### 2026-12-06 — Exploratory analysis E9: resistance from a common pressure window (written before running it)
+
+**Motivation, disclosed.** E9 is exploratory and changes no verdict. It was motivated by results already seen:
+- the informal diagnostics listed under C28: S is largely predictable from the two admitted pressure values (out-of-fold R² 0.52–0.59), and S is higher at higher trawler hours;
+- the registered C28 run: S correlates negatively with all three size indicators.
+A plausible reading is saturation. C16 measures the slope of the model at each haul's own pressure value. Where pressure is high, the fitted response curve is flat, so the slope is small and S is high: S then partly encodes the pressure level, not a property of the place.
+
+**E9. Resistance from a common pressure window (S-a).**
+- Models: the five spatial-CV LightGBM A4 biomass models whose test fold contains the haul (one per seed), refitted from the stored P3 configurations, as in C16.
+- Pressures: the admitted pressures of C16 (non-plastic litter, trawler hours 3×3).
+- Slope: for each haul i, pressure p and model m, the slope of the individual conditional expectation (ICE) curve over a common window, with every other feature, including the other pressure, held at the haul's own values:
+  slope = [f_m(x_i, p = P75) − f_m(x_i, p = P25)] / (P75 − P25),
+  where P25 and P75 are percentiles of p over the in-AOA hauls of the primary set.
+- S-a: σ_p = mean over the five models of |slope|; S-a_p = scaled σ_p, reversed, as in C15 (bounds P5/P95 over the primary set); S-a = mean over the admitted pressures. Hauls outside the AOA get no S-a.
+- Sensitivity, declared now: the same with the P10–P90 window.
+
+**Reported, descriptively, with no decision rule.**
+- Between-haul SD of S-a and of S (C16), and Spearman ρ between them.
+- Share of haul × model slopes that are positive, per pressure.
+- Out-of-fold R² of S-a on the two admitted pressure values: random forest (300 trees, minimum 10 hauls per leaf, random_state 0), random 5-fold CV (random_state 0). The same for S, on the same hauls.
+- Spearman ρ between the P25–P75 and P10–P90 versions of S-a.
+- Spearman ρ of S-a with LFI, mean length and MML (C9 indicators), overall and per survey.
+
+**Interpretation stated in advance.**
+- If the ICE curves are close to parallel, S-a varies little between hauls. This is read as "no evidence that resistance, as measured by the model, differs between places".
+- If S-a still correlates with pressure, that can only come through context features correlated with pressure, and it is reported as such.
+- The ORI is not recomputed with S-a in E9.
