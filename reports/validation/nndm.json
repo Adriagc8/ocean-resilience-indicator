@@ -1,0 +1,11 @@
+{
+  "grid_cells": 9776,
+  "cell_km": 5.0,
+  "phi_km": 264.6,
+  "pred_to_haul_nn_km_median": 11.68,
+  "loo_nn_km_median": 0.18,
+  "nndm_nn_km_median": 11.67,
+  "hauls_with_exclusion": 1915,
+  "n_train_min": 1897,
+  "n_train_median": 1986
+}

@@ -1,4 +1,4 @@
-.PHONY: test smoke p1 points cmems gfw emodnet coast manifest p2 features catch taxa litter targets env effort blocks
+.PHONY: test smoke p1 points cmems gfw emodnet coast manifest p2 features catch taxa litter targets env effort blocks p3 folds nndm cv evaluate
 
 PY = PYTHONPATH=src .venv/bin/python -W ignore
 
@@ -61,3 +61,22 @@ effort:
 blocks:
 	@test -f PREREGISTRATION.sha256 || (echo "freeze PREREGISTRATION.md first" && exit 1)
 	$(PY) -m validation.variogram
+
+# --- P3: modelling (needs the frozen pre-registration and spatial_block.json)
+p3: folds nndm cv evaluate
+
+folds:
+	$(PY) -m models.folds
+
+nndm:
+	$(PY) -m validation.nndm
+
+JOBS ?= 8
+TARGET ?= log_fish_biomass_density
+cv:
+	@test -f PREREGISTRATION.sha256 || (echo "freeze PREREGISTRATION.md first" && exit 1)
+	$(PY) -m models.cv --target $(TARGET) --jobs $(JOBS)
+
+evaluate:
+	$(PY) -m models.evaluate --target $(TARGET)
+
