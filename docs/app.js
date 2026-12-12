@@ -137,7 +137,7 @@ function drawMap() {
   }
   const name = $("layer").selectedOptions[0].textContent;
   $("legend").innerHTML = `<span>${lo.toFixed(2)}</span><span class="ramp" style="background:linear-gradient(90deg,${ramp().join(",")})"></span><span>${hi.toFixed(2)}</span><span>${name}, 5th–95th percentile of cells</span>`;
-  $("map-caption").textContent = `${vals.length} cells of 0.1°, hauls inside the area of applicability, 2012–2022. Hover a cell for its value; click to inspect the nearest haul.`;
+  $("map-caption").textContent = `${vals.length} cells of 0.1°, hauls inside the area of applicability, 2012–2022. Hover a cell for its value; click to inspect the nearest haul. Red circle: selected haul, shown in section 2 (default: the haul with the most plastic items).`;
 }
 
 function nearestCell(lon, lat) {
