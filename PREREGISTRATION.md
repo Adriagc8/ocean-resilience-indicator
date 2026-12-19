@@ -364,3 +364,34 @@ A plausible reading is saturation. C16 measures the slope of the model at each h
 - If the ICE curves are close to parallel, S-a varies little between hauls. This is read as "no evidence that resistance, as measured by the model, differs between places".
 - If S-a still correlates with pressure, that can only come through context features correlated with pressure, and it is reported as such.
 - The ORI is not recomputed with S-a in E9.
+
+### 2026-12-19 — Exploratory analysis E10: how much of the validity of condition comes from the shared catch (written before running it)
+
+**Motivation, disclosed.** E10 is exploratory and changes no verdict. Condition C (§8: scaled log fish biomass density, q1, q2) and the C9 size indicators (LFI, mean length, mean maximum length) are computed from the same catch of the same haul. Part of their correlation is therefore expected whatever the state of the community: a haul that caught large fish also has a high biomass. The registered C28 run, already seen, found C positive with all three indicators in both surveys. The supervisor's review of 2026-12-19 asked for this shared part to be quantified. No E10 quantity below has been computed or seen before this entry.
+
+**Hauls.** Those of C28: the primary set inside the area of applicability (C20), with C present; for each test, the hauls where the indicator is present.
+
+**E10a. Which part of C carries the association.** Spearman ρ of each scaled sub-component of C (log fish biomass density, q1, q2; C15 scaling) with LFI, mean length and MML, overall and per survey.
+
+**E10b. Split by species (same haul, different fish).**
+- Taxa: the fish taxa of `catch_species` (fish as in `features.targets`) present in the primary set.
+- Splits: for seeds 0–199 (`numpy.random.default_rng(seed)`), each taxon is assigned to half A or half B with probability 0.5.
+- For each split, C_A is computed from half A only, exactly as C: biomass of half A per km² of swept area, log(1 + x); q1 and q2 from the counts of half A; each scaled with C15 bounds recomputed over the primary set; mean of the three. The size indicators are computed from half B only, with the code and rules of C9 (FishBase traits, 1.1 × Lmax filter). The reverse pair (C_B with the indicators of half A) is also computed, so each split gives two values.
+- Hauls with no fish in the half used for C, or no usable size data in the other half, are left out of that split; the median number of hauls is reported.
+- Reported per indicator, overall and per survey: the median ρ over the 400 values, the 2.5th and 97.5th percentiles, the share of positive values, and the ratio of the median ρ to the C28 ρ on all species.
+
+**E10c. Different catch, same station.**
+- Stations as in E0. For each station and survey year, the means of C and of each indicator over its hauls (C28 hauls).
+- Pairs: station-years (s, t) for which the same station was sampled in year t + 1.
+- Reported per indicator, overall and per survey: ρ(C_t, indicator_t+1), with ρ(C_t, indicator_t) on the same pairs as reference, and the year-to-year persistence ρ(C_t, C_t+1) and ρ(indicator_t, indicator_t+1). 95% intervals from a bootstrap over stations (2,000 draws, `default_rng(0)`). No p-values, because pairs of one station share hauls across years.
+
+**Interpretation stated in advance.**
+- If the E10b median ρ stays positive with its 2.5–97.5% range above 0 for an indicator, the association does not depend on counting the same fish twice. What the two halves still share is the tow itself (net efficiency, catchability, haul conditions); E10b cannot remove that.
+- If the E10c ρ(C_t, indicator_t+1) is positive with its interval above 0, condition in one year anticipates the size indicators measured on a different catch a year later, which points to lasting differences between stations.
+- If both fall to about 0, the validity of C is read as mainly a product of the shared catch, and reported as such.
+- The ratio of E10b to C28 is reported as a descriptive measure of the shared part, not as a test.
+- The verdicts of H1–H6 and the result of C28 are unchanged. The ORI is not recomputed.
+
+**Limitations stated in advance.**
+- A few species carry most of the fish biomass, so a random split can leave one half with little biomass; the spread over 200 splits shows how much this matters.
+- E10c mixes a real change between years with sampling noise; low persistence limits how large ρ(C_t, indicator_t+1) can be.
