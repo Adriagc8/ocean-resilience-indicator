@@ -107,29 +107,39 @@ def direction(ale: pd.DataFrame, model: str) -> pd.DataFrame:
 
 
 def plot_ale(ale: pd.DataFrame, d_feat: pd.DataFrame, out: Path, tgt: str) -> None:
+    """2 x 2 panels sized for a printed page: thin grey lines are the 25 models
+    (one colour, no meaning in the tone), the thick blue line is their median."""
+    import textwrap
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, axes = plt.subplots(1, len(PRESSURES), figsize=(3.0 * len(PRESSURES), 3.0), sharey=True)
+    from matplotlib.lines import Line2D
+    fs = 11
+    fig, axes = plt.subplots(2, 2, figsize=(6.6, 5.5), sharey=True)
     a = ale[(ale.model == "lgbm") & (ale.variant == "A4")]
-    for ax, f in zip(axes, PRESSURES):
+    for ax, f in zip(axes.ravel(), PRESSURES):
         lo, hi = np.quantile(d_feat[f], [0.02, 0.98])
         grid = np.linspace(lo, hi, 60)
         curves = []
         for _, g in a[a.feature == f].groupby(["seed", "fold"]):
             v = np.interp(grid, g.x, g.ale)
             curves.append(v)
-            ax.plot(grid, v, color="#9ec5f4", lw=0.6, alpha=0.7)
-        ax.plot(grid, np.median(curves, 0), color="#1c5cab", lw=2, label="median of 25 models")
-        ax.axhline(0, color="#898781", lw=0.8, ls="--")
-        ax.set_title(MODEL[f][3], fontsize=7)
-        ax.set_xlabel(MODEL[f][1], fontsize=7)
-        ax.tick_params(labelsize=7)
+            ax.plot(grid, v, color="#b4b2ab", lw=0.7)
+        ax.plot(grid, np.median(curves, 0), color="#1c5cab", lw=2.4)
+        ax.axhline(0, color="#4a4945", lw=0.8, ls="--")
+        title = MODEL[f][3].replace("km2", "km$^2$").replace("3x3 0.1-deg", "3$\\times$3 0.1°")
+        ax.set_title("\n".join(textwrap.wrap(title, 32, break_on_hyphens=False)), fontsize=fs)
+        ax.set_xlabel(MODEL[f][1].replace("log1p(", "log(1 + ").replace("km-2", "km$^{-2}$"),
+                      fontsize=fs)
+        ax.tick_params(labelsize=fs - 1)
         ax.spines[["top", "right"]].set_visible(False)
-    axes[0].set_ylabel(f"ALE on {tgt.replace('_', ' ')}", fontsize=8)
-    axes[0].legend(frameon=False, fontsize=7, loc="lower left")
-    fig.tight_layout()
-    fig.savefig(out, dpi=200)
+    for ax in axes[:, 0]:
+        ax.set_ylabel(f"ALE on {tgt.replace('_', ' ')}", fontsize=fs)
+    handles = [Line2D([], [], color="#b4b2ab", lw=0.9, label="each of the 25 models"),
+               Line2D([], [], color="#1c5cab", lw=2.4, label="median of the 25 models")]
+    fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False, fontsize=fs)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    fig.savefig(out, dpi=300)
 
 
 def plot_importance(tab: pd.DataFrame, out: Path) -> None:
