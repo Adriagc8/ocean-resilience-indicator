@@ -1,0 +1,13 @@
+{
+  "hauls": 1905,
+  "taxa": 250,
+  "rebuild_max_abs_diff": {
+    "C": 4.440892098500626e-16,
+    "size": 4.263256414560601e-14
+  },
+  "rho_all_species": {
+    "Large fish indicator": 0.3120062399220412,
+    "Mean length": 0.4817054343002873,
+    "Mean maximum length": 0.33996599409781625
+  }
+}

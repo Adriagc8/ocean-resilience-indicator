@@ -148,6 +148,7 @@ explore: explore-cv
 	$(PY) -m explore.controls
 	$(PY) -m explore.ori_op
 	$(PY) -m explore.resistance --jobs $(JOBS)
+	$(PY) -m explore.circularity
 	$(PY) -m explore.report
 
 explore-cv:
