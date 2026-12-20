@@ -147,8 +147,9 @@ def plot_map(cells: pd.DataFrame, out: Path) -> None:
     lon0, lon1 = cells.lon.min() - 0.5, cells.lon.max() + 0.5
     lat0, lat1 = cells.lat.min() - 0.4, cells.lat.max() + 0.4
     shp = shapefile.Reader(str(COAST))
-    for ax, (v, title, cm) in zip(axes, [(cells.ori_W4, "ORI (W4), median 2012–2022", cmap),
-                                         (width, "Width of the 90% Monte Carlo interval", "Greys")]):
+    panels = [(cells.ori_W4, "ORI (W4), median 2012–2022", cmap, "ORI (0–1)"),
+              (width, "Width of the 90% Monte Carlo interval", "Greys", "Interval width")]
+    for ax, (v, title, cm, cbar_label) in zip(axes, panels):
         for sh in shp.shapes():
             b = sh.bbox
             if b[2] < lon0 or b[0] > lon1 or b[3] < lat0 or b[1] > lat1:
@@ -157,12 +158,16 @@ def plot_map(cells: pd.DataFrame, out: Path) -> None:
             for a, z in zip(sh.parts, list(sh.parts[1:]) + [len(pts)]):
                 ax.plot(pts[a:z, 0], pts[a:z, 1], color="#5c5b56", lw=0.6)
         sc = ax.scatter(cells.lon, cells.lat, c=v, cmap=cm, marker="s", s=14, linewidths=0)
-        fig.colorbar(sc, ax=ax, shrink=0.75)
+        cbar = fig.colorbar(sc, ax=ax, shrink=0.75)
+        cbar.set_label(cbar_label, fontsize=10)  # presentation only: axis and colour-bar titles
+        cbar.ax.tick_params(labelsize=9)
         ax.set_xlim(lon0, lon1)
         ax.set_ylim(lat0, lat1)
         ax.set_aspect(1 / np.cos(np.radians((lat0 + lat1) / 2)))
-        ax.set_title(title, fontsize=9)
-        ax.tick_params(labelsize=7)
+        ax.set_title(title, fontsize=10)
+        ax.set_xlabel("Longitude (°E)", fontsize=10)
+        ax.tick_params(labelsize=9)
+    axes[0].set_ylabel("Latitude (°N)", fontsize=10)
     fig.tight_layout()
     fig.savefig(out, dpi=200)
 

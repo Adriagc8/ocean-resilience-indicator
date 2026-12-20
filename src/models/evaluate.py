@@ -203,30 +203,41 @@ def plot(metrics: pd.DataFrame, out: Path) -> None:
                        ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4"]))
     markers = dict(zip(colours, ["o", "s", "^", "D", "v"]))
     schemes = [s for s in SCHEMES if s in set(metrics.scheme)]
-    fig, axes = plt.subplots(1, len(schemes), figsize=(2.9 * len(schemes), 3.7), sharey=True)
-    axes = np.atleast_1d(axes)
+    # Presentation only: 2 x 2 panels, larger labels and markers (same data as before).
+    ncol = min(2, len(schemes))
+    nrow = int(np.ceil(len(schemes) / ncol))
+    fig, axes = plt.subplots(nrow, ncol, figsize=(3.2 * ncol, 2.3 * nrow + 0.4), sharey=True,
+                             squeeze=False)
+    axes = axes.ravel()
     x = np.arange(len(VARIANT_ORDER))
     for ax, sc in zip(axes, schemes):
         m = metrics[metrics.scheme == sc]
         ref = m[m.model == "mean"].rmse.mean()
-        ax.axhline(ref, color="#898781", lw=1, ls="--")
+        ax.axhline(ref, color="#898781", lw=1.2, ls="--")
         for mod, c in colours.items():
             r = m[m.model == mod].set_index("variant").rmse.reindex(VARIANT_ORDER)
-            ax.plot(x[:5], r.iloc[:5], color=c, lw=2, marker=markers[mod], ms=5, label=MODEL_LABEL[mod])
-            ax.plot(x[5], r.iloc[5], color=c, marker=markers[mod], ms=5, ls="none")
+            kw = dict(color=c, marker=markers[mod], ms=6.5, mec="white", mew=0.6)
+            ax.plot(x[:5], r.iloc[:5], lw=1.6, label=MODEL_LABEL[mod], **kw)
+            ax.plot(x[5], r.iloc[5], ls="none", **kw)
         ax.set_xticks(x, VARIANT_ORDER)
-        ax.set_title({"spatial": "Spatial blocks", "random": "Random", "nndm": "NNDM LOO",
-                      "temporal": "Temporal hold-out"}[sc], fontsize=9)
+        ax.set_title({"spatial": "Spatial blocks", "random": "Random",
+                      "nndm": "NNDM (leave-one-out)", "temporal": "Temporal hold-out"}[sc],
+                     fontsize=10)
         ax.grid(axis="y", color="#e4e3df", lw=0.6)
         ax.spines[["top", "right"]].set_visible(False)
-        ax.tick_params(labelsize=8)
-    axes[0].set_ylabel("RMSE (mean over folds)", fontsize=9)
+        ax.tick_params(labelsize=9)
+    for ax in axes[len(schemes):]:
+        ax.set_visible(False)
+    for ax in axes[::ncol]:
+        ax.set_ylabel("RMSE", fontsize=10)
+    for ax in axes[(nrow - 1) * ncol:]:
+        ax.set_xlabel("Feature set", fontsize=10)
     handles, labels = axes[0].get_legend_handles_labels()
-    handles.append(plt.Line2D([], [], color="#898781", lw=1, ls="--"))
+    handles.append(plt.Line2D([], [], color="#898781", lw=1.2, ls="--"))
     labels.append("Global mean")
-    fig.legend(handles, labels, frameon=False, fontsize=8, loc="lower center",
-               ncol=len(labels), bbox_to_anchor=(0.5, 0.0))
-    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    fig.legend(handles, labels, frameon=False, fontsize=9, loc="lower center",
+               ncol=3, bbox_to_anchor=(0.5, 0.0))
+    fig.tight_layout(rect=(0, 0.1, 1, 1))
     fig.savefig(out, dpi=200)
 
 
