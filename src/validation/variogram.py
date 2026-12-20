@@ -8,15 +8,17 @@ exponential model is fitted with pair-count weights. The block side is the
 practical range rounded up to the next 10 km, bounded to [30, 150] km.
 
     data/processed/spatial_block.json
-    reports/validation/variogram.csv, variogram.png
+    reports/validation/variogram.csv, variogram.png, variogram.pdf
 
     PYTHONPATH=src python -m validation.variogram
+    PYTHONPATH=src python -m validation.variogram --plot-only   # redraw from stored outputs
 """
 
 from __future__ import annotations
 
 import json
 import math
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -111,25 +113,51 @@ def main() -> None:
     OUT_JSON.write_text(json.dumps(out, indent=2) + "\n")
     print(json.dumps(out, indent=2))
 
+    plot(v, m, side)
+
+
+def plot(v: pd.DataFrame, m: dict, side: float) -> None:
+    """Semivariogram figure. Presentation only: draws the given lags and fit, no refit."""
     import matplotlib
     matplotlib.use("Agg")
+    matplotlib.rcParams["pdf.fonttype"] = 42  # embed TrueType text in the vector PDF
     import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(figsize=(6, 3.6))
+    fig, ax = plt.subplots(figsize=(6.4, 3.9))
     vv = v[v.pairs >= 30]
     ax.scatter(vv.lag_km, vv.gamma, s=np.clip(vv.pairs / 40, 6, 60), color="#2b6cb0",
-               label="empirical (same survey-year pairs)")
+               label="Empirical (same\nsurvey-year pairs)", zorder=3)
     h = np.linspace(0, MAX_KM, 300)
-    ax.plot(h, exponential(h, m["nugget"], m["partial_sill"], m["practical_range_km"]),
-            color="#c05621", label="exponential fit")
-    ax.axvline(m["practical_range_km"], ls="--", color="#c05621", lw=1)
-    ax.axvline(side, ls=":", color="#2f855a", lw=1.2, label=f"block side {side:.0f} km")
-    ax.set_xlabel("distance between hauls (km)")
-    ax.set_ylabel("semivariance of residuals")
-    ax.set_ylim(bottom=0)
-    ax.legend(frameon=False, fontsize=8)
+    pr = m["practical_range_km"]
+    ax.plot(h, exponential(h, m["nugget"], m["partial_sill"], pr),
+            color="#c05621", lw=1.8, label="Exponential fit")
+    ax.axvline(pr, ls="--", color="#c05621", lw=1.3)
+    ax.axvline(side, ls=":", color="#2f855a", lw=1.8)
+    ax.set_ylim(0, 1.8)
+    ax.set_xlim(0, MAX_KM + 5)
+    top = ax.get_xaxis_transform()
+    ax.text(side - 4, 0.97, f"block side\n{side:.0f} km", transform=top, ha="right", va="top",
+            fontsize=12, color="#2f855a")
+    ax.text(pr - 4, 0.97, f"practical range\n{pr:.0f} km", transform=top, ha="right", va="top",
+            fontsize=12, color="#c05621")
+    ax.set_xlabel("Distance between hauls (km)", fontsize=13)
+    ax.set_ylabel("Semivariance of residuals", fontsize=13)
+    ax.tick_params(labelsize=12)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(frameon=False, fontsize=12, loc="lower left", borderaxespad=0.3)
     fig.tight_layout()
-    fig.savefig(REP / "variogram.png", dpi=200)
+    fig.savefig(REP / "variogram.png", dpi=300)
+    fig.savefig(REP / "variogram.pdf")
+
+
+def plot_stored() -> None:
+    """Redraw the figure from reports/validation/variogram.csv and spatial_block.json."""
+    v = pd.read_csv(REP / "variogram.csv")
+    m = json.loads(OUT_JSON.read_text())
+    plot(v, m, m["block_side_km"])
 
 
 if __name__ == "__main__":
-    main()
+    if "--plot-only" in sys.argv:
+        plot_stored()
+    else:
+        main()
